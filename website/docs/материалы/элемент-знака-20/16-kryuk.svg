@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#F6F3EE"/>
+  <!-- крюк: короткое тело и широкий загривок с жалом внутрь -->
+  <path d="M154 56 L154 118 C 154 168 112 186 88 162 C 74 148 76 124 94 116 C 104 112 112 116 114 124"
+        fill="none" stroke="#1F4D45" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 124 L124 106" stroke="#C4411A" stroke-width="14" stroke-linecap="round"/>
+</svg>

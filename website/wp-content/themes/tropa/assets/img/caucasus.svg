@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0a35a"/><stop offset="1" stop-color="#fde3b5"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8693a"/><stop offset="1" stop-color="#6e3518"/>
+    </linearGradient>
+    <linearGradient id="rock2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4724"/><stop offset="1" stop-color="#3f1d0c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <path d="M0 460 L200 380 L420 430 L640 340 L880 420 L1100 350 L1340 420 L1600 370 V560 H0Z" fill="#d58f5e" opacity=".7"/>
+  <path d="M0 1000 V520 L120 500 L220 540 L340 520 L460 600 L560 760 L600 1000Z" fill="url(#rock)"/>
+  <path d="M1600 1000 V500 L1460 480 L1340 520 L1220 510 L1120 600 L1040 760 L1000 1000Z" fill="url(#rock)"/>
+  <path d="M560 760 C640 820 720 840 800 840 C880 840 960 820 1040 760 L1000 1000 H600Z" fill="#2f6f6a"/>
+  <path d="M0 1000 V700 L160 680 L300 760 L420 1000Z M1600 1000 V680 L1440 670 L1300 760 L1180 1000Z" fill="url(#rock2)"/>
+  <g fill="#5b2c14" opacity=".55">
+    <rect x="1380" y="440" width="26" height="44"/><rect x="1414" y="452" width="20" height="32"/><path d="M1376 440 l17 -14 l17 14z"/>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание походов и туров — Тропа</title>
+<script src="i18n-en.js"></script><script src="i18n.js"></script>
+<script>(function(){var t;try{t=localStorage.getItem('tropa-theme')}catch(e){}if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="../wp-content/themes/tropa/assets/css/main.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body data-page="schedule">
+<script src="shell.js"></script>
+<main id="main">
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      <span class="eyebrow">Календарь</span>
+      <h1>Расписание выездов</h1>
+      <p class="lead">Все походы и туры на ближайший год. Нажмите «Забронировать» у нужной даты.</p>
+      <p class="form-note">Первый час место за вами, дальше — за тем, кто раньше внёс предоплату.</p>
+
+      <div class="schedule">
+        <form class="schedule-filters" action="schedule.html" method="get">
+          <!-- Списки заполняет скрипт ниже, так же как это делает WordPress -->
+          <div class="schedule-filters__bar">
+            <span class="schedule-filters__found" role="status"></span>
+            <a class="btn btn--sm schedule-filters__reset" href="schedule.html">Сбросить все фильтры</a>
+            <div class="view-switch" role="group" aria-label="Вид расписания">
+              <button type="button" data-view="list" aria-pressed="true">Списком</button>
+              <button type="button" data-view="grid" aria-pressed="false">Календарь</button>
+            </div>
+          </div>
+        </form>
+        <div class="schedule-list" id="list"></div>
+        <div class="cal" id="grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="shell.js" data-part="footer"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  /* Та же логика, что в WordPress (tropa_render_schedule_filters): в списке только варианты из расписания,
+     а вариант, который с уже выбранными фильтрами даёт 0 выездов, недоступен. */
+  var MON_N = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  var FILTERS = [
+    { key: 'region', param: 'f_region', title: 'Направление', any: 'Все направления' },
+    { key: 'month', param: 'f_month', title: 'Месяц', any: 'Любой', sort: 'key' },
+    { key: 'diff', param: 'f_diff', title: 'Сложность', any: 'Любая', sort: 'key' },
+    { key: 'type', param: 'f_type', title: 'Формат', any: 'Любой' },
+    { key: 'guide', param: 'f_guide', title: 'Гид', any: 'Любой' }
+  ];
+  function facets(x) {
+    var m = x.start.slice(0, 7);
+    var f = { region: {}, month: {}, diff: {}, type: {}, guide: {} };
+    f.region[x.region.split(' · ')[0]] = x.region.split(' · ')[0];
+    f.month[m] = MON_N[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
+    f.diff[x.diff] = PROTO.render.DIFF[x.diff];
+    f.type[x.type] = x.type;
+    f.guide[x.guide] = PROTO.guides[x.guide].name;
+    return f;
+  }
+  function matches(fc, sel, skip) {
+    return FILTERS.every(function (F) { return F.key === skip || !sel[F.key] || fc[F.key].hasOwnProperty(sel[F.key]); });
+  }
+
+  var p = new URLSearchParams(location.search);
+  var sel = {};
+  FILTERS.forEach(function (F) { sel[F.key] = p.get(F.param) || ''; });
+  var rows = PROTO.departures.map(function (x) { return { dep: x, fc: facets(x) }; });
+  var list = rows.filter(function (r) { return matches(r.fc, sel); }).map(function (r) { return r.dep; });
+
+  var form = document.querySelector('.schedule-filters');
+  var bar = form.querySelector('.schedule-filters__bar');
+  FILTERS.forEach(function (F) {
+    var all = {}, count = {};
+    rows.forEach(function (r) {
+      Object.keys(r.fc[F.key]).forEach(function (v) {
+        all[v] = r.fc[F.key][v];
+        if (matches(r.fc, sel, F.key)) count[v] = (count[v] || 0) + 1;
+      });
+    });
+    var keys = Object.keys(all).sort(function (a, b) { return F.sort === 'key' ? (a < b ? -1 : 1) : all[a].localeCompare(all[b], 'ru'); });
+    if (keys.length < 2 && !sel[F.key]) return;
+    var label = document.createElement('label');
+    label.innerHTML = F.title + '<select name="' + F.param + '"><option value="">' + F.any + '</option>' + keys.map(function (v) {
+      var n = count[v] || 0, on = v === sel[F.key];
+      return '<option value="' + v + '"' + (on ? ' selected' : '') + (!n && !on ? ' disabled' : '') + '>' + all[v] + ' (' + n + ')</option>';
+    }).join('') + '</select>';
+    form.insertBefore(label, bar);
+  });
+
+  form.querySelector('.schedule-filters__found').textContent = 'Найдено: ' + PROTO.render.plural(list.length, ['выезд', 'выезда', 'выездов']);
+  var active = FILTERS.some(function (F) { return sel[F.key]; });
+  var reset = form.querySelector('.schedule-filters__reset');
+  if (!active) {
+    var b = document.createElement('button');
+    b.className = reset.className; b.type = 'button'; b.disabled = true; b.textContent = reset.textContent;
+    reset.replaceWith(b);
+  }
+  var listHtml = PROTO.render.listHtml(list);
+  if (!list.length && active) listHtml = listHtml.replace('изменить фильтры', '<a href="schedule.html">сбросить фильтры</a>');
+  document.getElementById('list').innerHTML = listHtml;
+  document.getElementById('grid').innerHTML = PROTO.render.gridHtml(list);
+})();
+</script>
+<script>window.tropaConsent = { version: '1' };</script>
+<script src="../wp-content/plugins/tropa-core/assets/consent.js"></script>
+<script src="../wp-content/themes/tropa/assets/js/main.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

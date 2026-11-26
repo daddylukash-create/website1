@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#F6F3EE"/>
+  <!-- кривая дорога -->
+  <path d="M52 196 C 96 194 108 168 120 148 C 140 116 160 92 182 74"
+        fill="none" stroke="#1F4D45" stroke-width="14" stroke-linecap="round"/>
+  <!-- стрелка на конце -->
+  <polygon points="200,54 192.5,87.6 167.3,64.8" fill="#C4411A"/>
+</svg>

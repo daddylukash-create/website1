@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Крутая тропа — лаборатория знака</title>
+<meta name="description" content="Пять живых знаков клуба «Крутая тропа»: форма, цвет и размер настраиваются на странице, итог скачивается чертежом или картинкой.">
+<meta name="theme-color" content="#1F4D45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%23F6F3EE'/%3E%3Cpath d='M18 74 L52 64 L32 48 L70 34 L78 18' fill='none' stroke='%231F4D45' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='74' r='6' fill='none' stroke='%231F4D45' stroke-width='6'/%3E%3Ccircle cx='78' cy='18' r='5' fill='%23C4411A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700;800&family=Golos+Text:wght@400;500;600&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#1F4D45; --pine-deep:#163B35; --moss:#2A635A;
+  --terra:#C4411A; --terra-deep:#A83615; --terra-light:#D4785C;
+  --cream:#F6F3EE; --sand:#E7E0D4; --coal:#1A201E; --ink-soft:#5B6662;
+  --line:rgba(31,77,69,.14); --paper:#FCFAF6;
+  --shadow:0 18px 50px -18px rgba(22,59,53,.28);
+  --r:18px; --top:64px;
+  --fh:"Onest",system-ui,sans-serif;
+  --fb:"Golos Text",system-ui,sans-serif;
+  --fi:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--coal);background:var(--cream);font-size:16px;line-height:1.55}
+::selection{background:var(--terra);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--pine) var(--cream)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-thumb{background:var(--pine);border:3px solid var(--cream);border-radius:8px}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+button,input{font:inherit}
+button{cursor:pointer}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none !important}
+.bg-topo,.bg-grain{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg-topo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='none' stroke='%231F4D45' stroke-opacity='.05' stroke-width='1'%3E%3Cpath d='M0 40 Q65 12 130 40 T260 40'/%3E%3Cpath d='M0 90 Q65 62 130 90 T260 90'/%3E%3Cpath d='M0 140 Q65 112 130 140 T260 140'/%3E%3Cpath d='M0 190 Q65 162 130 190 T260 190'/%3E%3C/g%3E%3C/svg%3E")}
+.bg-grain{opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.topbar,main,footer{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--top);z-index:40;
+  display:flex;align-items:center;gap:14px;padding:0 clamp(14px,3vw,28px);
+  background:rgba(246,243,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pine);min-width:0}
+.brand .mk{width:32px;height:32px;flex:none}
+.brand b{font-family:var(--fh);font-weight:800;font-size:16px;display:block;line-height:1.1}
+.brand small{display:block;font-size:11px;color:var(--moss)}
+.topnav{display:flex;gap:2px;margin-left:8px;overflow-x:auto;flex:1;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{text-decoration:none;color:var(--pine);font-size:13.5px;font-weight:500;white-space:nowrap;padding:7px 10px;border-radius:999px}
+.topnav a:hover,.topnav a.active{background:rgba(31,77,69,.08)}
+.topnav a.active{font-weight:700}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;
+  font-family:var(--fi);font-weight:600;font-size:13px;border-radius:11px;padding:10px 14px;
+  text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s,color .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-accent{background:linear-gradient(160deg,var(--terra),var(--terra-deep));color:#fff;box-shadow:0 8px 18px -10px rgba(196,65,26,.7)}
+.btn-accent:hover{filter:brightness(1.05)}
+.btn-ghost{background:transparent;color:var(--pine);border:1.5px solid rgba(31,77,69,.28)}
+.btn-ghost:hover{background:var(--pine);color:var(--cream)}
+.btn-soft{background:rgba(31,77,69,.08);color:var(--pine)}
+.btn-soft:hover{background:rgba(31,77,69,.16)}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.hero{
+  padding:calc(var(--top) + 42px) 0 42px;color:var(--cream);
+  background:linear-gradient(160deg,#265A4F 0%,#1F4D45 42%,#143833 100%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--fi);font-weight:600;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);border:1px solid rgba(226,216,200,.35);border-radius:999px;padding:6px 12px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--terra-light);font-style:normal}
+h1,h2,h3{font-family:var(--fh);letter-spacing:-.3px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:800;margin:16px 0 12px}
+h1 .dot{color:var(--terra-light)}
+.hero p{max-width:58ch;color:rgba(246,243,238,.86);font-size:16.5px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.stats span{font-family:var(--fi);font-size:12px;color:var(--sand);border:1px solid rgba(226,216,200,.28);border-radius:999px;padding:5px 10px}
+.showcase{background:var(--paper);color:var(--coal);border-radius:20px;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(8,24,20,.35)}
+.showcase-tag{display:flex;justify-content:space-between;gap:8px;font-family:var(--fi);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.showcase-tag b{color:var(--terra);font-weight:700;letter-spacing:0;text-transform:none;font-size:13px}
+#heroMark{width:min(100%,280px);margin:0 auto}
+.palette{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--sand)}
+.palette p{margin-left:auto;font-size:12px;color:var(--ink-soft)}
+.dotbtn{width:26px;height:26px;border-radius:8px;border:1px solid rgba(26,32,30,.18);padding:0}
+.dotbtn:hover{transform:translateY(-1px)}
+section{scroll-margin-top:calc(var(--top) + 16px);padding:clamp(36px,5vw,64px) 0}
+.lab h2,.block h2{font-size:clamp(26px,3vw,36px);color:var(--pine);font-weight:800;margin:8px 0 8px}
+.lead{max-width:68ch;color:rgba(26,32,30,.78)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;margin-top:26px;align-items:start}
+.stage-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+#stage{width:min(100%,520px);margin:0 auto;aspect-ratio:1;background:var(--cream);border-radius:14px}
+#stage svg{width:100%;height:100%;border-radius:14px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--moss)}
+.meta b{color:var(--pine)}
+.warn{margin-top:8px;font-size:13px;color:var(--terra-deep);background:rgba(196,65,26,.08);border-radius:10px;padding:8px 10px}
+.probes{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:14px}
+.probe{display:grid;justify-items:center;gap:6px}
+.probe span{font-size:12px;color:var(--moss);text-align:center;max-width:16ch}
+.probe.bad span{color:var(--terra-deep);font-weight:600}
+.cues{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cue{font-size:12.5px;color:var(--pine);background:rgba(31,77,69,.07);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.panel{
+  position:sticky;top:calc(var(--top) + 12px);max-height:calc(100vh - var(--top) - 24px);overflow:auto;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;
+}
+.panel h3{font-family:var(--fh);font-size:18px;color:var(--pine)}
+.panel .sub{font-size:12.5px;color:var(--ink-soft);margin:4px 0 12px}
+.mark-pick{display:grid;gap:4px;margin-bottom:8px}
+.mark-pick button{
+  display:flex;align-items:center;gap:8px;text-align:left;width:100%;
+  border:1.5px solid transparent;background:transparent;border-radius:12px;padding:5px 8px;color:var(--coal);
+}
+.mark-pick button.on{border-color:var(--terra);background:#fff}
+.mark-pick .mk{width:32px;height:32px;flex:none}
+.mark-pick b{display:block;font-family:var(--fh);font-size:13.5px;font-weight:700;color:var(--pine)}
+.mark-pick small{display:block;font-size:11px;color:var(--moss);font-weight:500}
+.p-label{font-family:var(--fi);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin:14px 0 8px}
+.ctl{margin-bottom:10px}
+.ctl-head{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:500;margin-bottom:3px}
+.ctl-head output{font-family:var(--fi);font-weight:700;font-size:12px;color:var(--terra-deep);background:rgba(196,65,26,.08);border-radius:6px;padding:1px 7px}
+input[type=range]{width:100%;height:22px;appearance:none;background:transparent;accent-color:var(--terra)}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--moss),var(--pine))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cream);border:4px solid var(--terra);margin-top:-6px}
+.seg{display:flex;gap:3px;background:rgba(31,77,69,.07);border-radius:11px;padding:3px}
+.seg button{flex:1;border:none;background:transparent;color:var(--pine);font-family:var(--fi);font-weight:600;font-size:12.5px;border-radius:8px;padding:7px 4px}
+.seg button.on{background:var(--pine);color:var(--cream)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:500;margin:8px 0}
+.sw small{display:block;font-weight:400;color:var(--moss);font-size:11.5px;line-height:1.35;margin-top:2px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:38px;height:22px;border-radius:99px;background:rgba(31,77,69,.22);position:relative;flex:none;font-style:normal}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked + i{background:var(--terra)}
+.sw input:checked + i::after{left:19px}
+.sw input:focus-visible + i{outline:2px solid var(--terra);outline-offset:2px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.themes button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 2px;font-family:var(--fi);font-size:10.5px;font-weight:700;color:var(--coal);display:grid;justify-items:center;gap:4px}
+.themes button.on{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}
+.themes i{width:22px;height:22px;border-radius:7px;border:1px solid rgba(0,0,0,.12);font-style:normal}
+.pick-row{display:flex;gap:8px;margin-top:8px}
+.pick{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+.pick input{width:32px;height:26px;border:none;background:none;padding:0}
+.actions,.exports{display:grid;gap:8px;margin-top:12px}
+.actions{grid-template-columns:1fr 1fr}
+.exports{grid-template-columns:1fr 1fr}
+.note{font-size:11.5px;color:var(--moss);margin-top:10px;line-height:1.45}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px -18px rgba(22,59,53,.4)}
+.card.on{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}
+.card-preview{height:168px;display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:12px}
+.card-preview svg{width:140px;height:140px}
+.card h3{font-size:18px;color:var(--pine)}
+.badge{font-family:var(--fi);font-size:11px;font-weight:700;color:var(--terra-deep);background:rgba(196,65,26,.1);border-radius:999px;padding:3px 8px;width:max-content}
+.card p{font-size:13.5px;color:rgba(26,32,30,.76);flex:1}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px}
+.carrier{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.carrier h3{font-size:18px;color:var(--pine);margin-bottom:4px}
+.carrier .why{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px}
+.hscroll{overflow-x:auto}
+.pair{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}
+.patch-box{max-width:240px;margin:0 auto}
+.sizes{background:linear-gradient(165deg,var(--pine),var(--pine-deep));color:var(--cream)}
+.sizes h2{color:var(--cream)}
+.sizes .lead{color:rgba(246,243,238,.78)}
+.size-strip{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:22px}
+.size-item{display:grid;justify-items:center;gap:6px}
+.size-box{border-radius:12px;border:1px solid rgba(246,243,238,.2)}
+.lb{font-family:var(--fi);font-size:12px;font-weight:600}
+.ok{font-family:var(--fi);font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.ok-y{background:rgba(246,243,238,.16)}
+.ok-m{background:rgba(212,120,92,.28);color:#F6D2C2}
+.ok-n{background:rgba(196,65,26,.55)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rule h3{margin-bottom:10px;font-size:18px}
+.rule.yes h3{color:var(--pine)}
+.rule.no h3{color:var(--terra-deep)}
+.rule li{margin:0 0 8px 18px;font-size:14px;color:rgba(26,32,30,.8)}
+.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--moss);font-weight:600}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.swatch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font-size:13px}
+.swatch i{width:22px;height:22px;border-radius:7px;border:1px solid rgba(0,0,0,.12);font-style:normal}
+footer{background:var(--pine-deep);color:rgba(246,243,238,.82);padding:28px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{font-family:var(--fh);color:var(--cream);font-size:16px}
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:70;
+  background:var(--pine);color:var(--cream);padding:12px 16px;border-radius:12px;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,420px);text-align:center;font-size:14px;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:980px){
+  .hero-grid,.work,.rules,.pair{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .wide{grid-column:auto}
+}
+@media (max-width:640px){
+  .brand small,.topnav{display:none}
+  .exports,.actions{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="bg-topo" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="mk" id="topMark"></span><span><b>Крутая тропа</b><small>лаборатория знака</small></span></a>
+  <nav class="topnav" aria-label="Разделы">
+    <a href="#lab">Настройка</a>
+    <a href="#pyat">Пять знаков</a>
+    <a href="#nositeli">На вещах</a>
+    <a href="#razmery">Размеры</a>
+    <a href="#pravila">Правила</a>
+  </nav>
+  <button class="btn btn-accent btn-sm" id="btnTop" type="button">Скачать чертёж</button>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i>Не по прямой · эскиз, знак ещё не утверждён</span>
+        <h1>Пять знаков,<br>которые можно<br>покрутить<span class="dot">.</span></h1>
+        <p>Из двух черновых страниц собрана одна лаборатория. Здесь не десять похожих картинок, а пять разных знаков, которые в последних набросках держатся лучше остальных. Форму и цвет меняете сразу, готовый вид забираете файлом.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#lab">Крутить знак</a>
+          <button class="btn btn-ghost" id="btnSheetHero" type="button" style="color:#F6F3EE;border-color:rgba(246,243,238,.45)">Скачать все пять</button>
+        </div>
+        <div class="stats">
+          <span>5 разных знаков</span>
+          <span>правка сразу на экране</span>
+          <span>чертёж и картинка</span>
+          <span>проверка от 16 px</span>
+        </div>
+      </div>
+      <div class="showcase" id="heroCard">
+        <div class="showcase-tag"><span>Сейчас на экране</span><b id="heroName">Серпантин</b></div>
+        <div id="heroMark"></div>
+        <div class="palette">
+          <button class="dotbtn" type="button" data-hex="#1F4D45" style="background:#1F4D45" aria-label="Скопировать цвет хвои #1F4D45"></button>
+          <button class="dotbtn" type="button" data-hex="#C4411A" style="background:#C4411A" aria-label="Скопировать терракоту #C4411A"></button>
+          <button class="dotbtn" type="button" data-hex="#F6F3EE" style="background:#F6F3EE" aria-label="Скопировать тёплый фон #F6F3EE"></button>
+          <button class="dotbtn" type="button" data-hex="#1A201E" style="background:#1A201E" aria-label="Скопировать уголь #1A201E"></button>
+          <button class="dotbtn" type="button" data-hex="#E2D8C8" style="background:#E2D8C8" aria-label="Скопировать песок #E2D8C8"></button>
+          <p>нажмите кружок — код цвета скопируется</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab" id="lab">
+    <div class="wrap">
+      <h2>Настройка</h2>
+      <p class="lead">Слева большой знак, справа ручки. Ползунки меняют пропорции: на большом листе знак не прыгает по размеру, чтобы знаки было легко сравнить. Насколько он читается маленьким — показывает проба и полоса ниже.</p>
+      <div class="work">
+        <div>
+          <div class="stage-card">
+            <div id="stage" aria-live="polite"></div>
+            <div class="meta"><b id="metaName">Серпантин</b><span id="metaContrast"></span></div>
+            <p class="warn" id="warn" hidden>Линия слишком близка к фону — так знак на шапке и на кнопке пропадёт.</p>
+            <div class="probes" id="probes"></div>
+            <div class="cues" id="cues"></div>
+          </div>
+        </div>
+        <aside class="panel" id="panel" aria-label="Ручки знака">
+          <h3>Что крутить</h3>
+          <p class="sub">Цвет общий для всех пяти. Форма у каждого знака своя и запоминается, пока вы не нажмёте сброс.</p>
+          <div class="mark-pick" id="markPick">
+            <button type="button" data-mark="serpent"><span class="mk"></span><span><b>Серпантин</b><small>основной маршрут</small></span></button>
+            <button type="button" data-mark="flat"><span class="mk"></span><span><b>Плоско, потом вверх</b><small>спокойный жест</small></span></button>
+            <button type="button" data-mark="stairs"><span class="mk"></span><span><b>Ступени</b><small>вкладка телефона</small></span></button>
+            <button type="button" data-mark="k"><span class="mk"></span><span><b>Буква К</b><small>аватар и нашивка</small></span></button>
+            <button type="button" data-mark="peaks"><span class="mk"></span><span><b>Три вершины</b><small>мелкий значок</small></span></button>
+          </div>
+          <div id="sets"></div>
+          <div class="p-label">Цвет</div>
+          <div class="themes" id="themes">
+            <button type="button" data-theme="warm"><i style="background:#F6F3EE"></i>Тёплая</button>
+            <button type="button" data-theme="pine"><i style="background:#1F4D45"></i>Хвоя</button>
+            <button type="button" data-theme="mono"><i style="background:#1A201E"></i>Один цвет</button>
+            <button type="button" data-theme="inv"><i style="background:#12211e"></i>Выворотка</button>
+          </div>
+          <div class="pick-row">
+            <label class="pick">Линия<input type="color" data-ui="ink" aria-label="Цвет линии"></label>
+            <label class="pick">Точка<input type="color" data-ui="accent" aria-label="Цвет точки и стрелки"></label>
+          </div>
+          <div class="p-label">Проверка</div>
+          <div class="ctl">
+            <div class="ctl-head"><label for="probe">Точный размер пробы</label><output id="probeOut">24 px</output></div>
+            <input id="probe" type="range" min="16" max="96" step="2" data-ui="probe">
+          </div>
+          <label class="sw"><span>Пустое поле вокруг<small>рамка только на большом знаке, в файл не попадает</small></span><input type="checkbox" data-ui="clear"><i></i></label>
+          <label class="sw"><span>Оси по центру<small>тоже только на экране</small></span><input type="checkbox" data-ui="guides"><i></i></label>
+          <label class="sw"><span>Сетка 8 px<small>чтобы увидеть, ровно ли встаёт штрих</small></span><input type="checkbox" data-ui="grid"><i></i></label>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="btnReset" type="button">Как в рекомендации</button>
+            <button class="btn btn-soft btn-sm" id="btnRand" type="button">Случайная форма</button>
+          </div>
+          <div class="exports">
+            <button class="btn btn-ghost btn-sm" id="btnCopy" type="button">Копировать</button>
+            <button class="btn btn-accent btn-sm" id="btnSvg" type="button">Чертёж SVG</button>
+            <button class="btn btn-ghost btn-sm" id="btnPng" type="button">Картинка PNG</button>
+            <button class="btn btn-ghost btn-sm" id="btnSheet" type="button">Все пять</button>
+          </div>
+          <p class="note">Чертёж SVG можно увеличивать без мыла — его отдают дизайнеру. PNG — обычная картинка 1024 точки. Направляющие в файл не входят. Пунктир, если он включён у серпантина, в чертёж входит: это слой знака, но только для крупного плаката.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pyat">
+    <div class="wrap">
+      <h2>Почему именно эти пять</h2>
+      <p class="lead">Каждая карточка живая: она повторяет свою форму и общий цвет. «В настройку» переносит этот знак наверх.</p>
+      <div class="cards" id="cards">
+        <article class="card" data-id="serpent">
+          <div class="card-preview" data-preview="serpent"></div>
+          <span class="badge">главный кандидат</span>
+          <h3>Серпантин</h3>
+          <p>Одна тропа поворотами: внизу шире, к вершине короче. Кольцо — «вы здесь», стрелка — конец линии, не наклейка. Так зигзаг не читается как молния.</p>
+          <div class="card-actions">
+            <button class="btn btn-soft btn-sm" type="button" data-act="lab">В настройку</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="svg">Чертёж</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="png">Картинка</button>
+          </div>
+        </article>
+        <article class="card" data-id="flat">
+          <div class="card-preview" data-preview="flat"></div>
+          <span class="badge">спокойный жест</span>
+          <h3>Плоско, потом вверх</h3>
+          <p>Ровная черта один раз ломается и уходит вверх. Самый спокойный знак из набора «сначала прямо»: в маленьком кружке понятен сразу и говорит «плоско — нет» без слов.</p>
+          <div class="card-actions">
+            <button class="btn btn-soft btn-sm" type="button" data-act="lab">В настройку</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="svg">Чертёж</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="png">Картинка</button>
+          </div>
+        </article>
+        <article class="card" data-id="stairs">
+          <div class="card-preview" data-preview="stairs"></div>
+          <span class="badge">вкладка 16 px</span>
+          <h3>Ступени</h3>
+          <p>Четыре шага от прогулки к подъёму. Для вкладки телефона, где любой серпантин уже превращается в кашу. На ткани вышивается проще остальных.</p>
+          <div class="card-actions">
+            <button class="btn btn-soft btn-sm" type="button" data-act="lab">В настройку</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="svg">Чертёж</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="png">Картинка</button>
+          </div>
+        </article>
+        <article class="card" data-id="k">
+          <div class="card-preview" data-preview="k"></div>
+          <span class="badge">аватар</span>
+          <h3>Буква К</h3>
+          <p>Буква имени для кружка в чате и для нашивки. Верхний рукав заканчивается рыжей точкой — это вершина, а не украшение.</p>
+          <div class="card-actions">
+            <button class="btn btn-soft btn-sm" type="button" data-act="lab">В настройку</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="svg">Чертёж</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="png">Картинка</button>
+          </div>
+        </article>
+        <article class="card" data-id="peaks">
+          <div class="card-preview" data-preview="peaks"></div>
+          <span class="badge">мелкий значок</span>
+          <h3>Три вершины</h3>
+          <p>Из северного набора это единственный знак, который остаётся ясным в мелком размере. Три отдельные горы, точка на верхней. Сцепленные треугольники не берём: у них тяжёлый старый смысл.</p>
+          <div class="card-actions">
+            <button class="btn btn-soft btn-sm" type="button" data-act="lab">В настройку</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="svg">Чертёж</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="png">Картинка</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="nositeli">
+    <div class="wrap">
+      <h2>Как знак сидит на вещах</h2>
+      <p class="lead">Шапка, нашивка и угол фото берут форму, которую вы крутите сейчас. Пунктир и линия горизонта сюда не попадают: в шапке пунктир читается как «не работает», а на ткани его съедают стежки.</p>
+      <p class="why" id="carrierNote" style="margin-top:10px;color:#5B6662"></p>
+      <article class="carrier">
+        <h3>Шапка сайта по-русски</h3>
+        <p class="why">Английского имени здесь нет. Под именем всегда строка «от прогулки до восхождения».</p>
+        <div class="hscroll" id="viewRu"></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-carrier="ru" style="margin-top:10px">Скачать чертёж шапки</button>
+      </article>
+      <article class="carrier">
+        <h3>Шапка английской страницы</h3>
+        <p class="why">Тот же знак и та же кнопка. Это не второй клуб, а та же семья на другом языке.</p>
+        <div class="hscroll" id="viewEn"></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-carrier="en" style="margin-top:10px">Скачать чертёж шапки</button>
+      </article>
+      <article class="carrier">
+        <h3>Тёмная шапка</h3>
+        <p class="why">На хвое обычный рыжий почти пропадает, поэтому точка и кнопка чуть светлее.</p>
+        <div class="hscroll" id="viewDark"></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-carrier="dark" style="margin-top:10px">Скачать чертёж шапки</button>
+      </article>
+      <article class="carrier">
+        <div class="pair">
+          <div class="patch-box" id="viewPatch"></div>
+          <div>
+            <h3>Нашивка</h3>
+            <p class="why">Имя по дуге, знак в середине, NO FLAT прямой строкой снизу. Нижней дуги нет: на нашивке 3–4 см она не читается. Пунктира нет.</p>
+            <button class="btn btn-ghost btn-sm" type="button" data-carrier="patch">Скачать чертёж нашивки</button>
+          </div>
+        </div>
+      </article>
+      <article class="carrier">
+        <h3>Знак на фото</h3>
+        <p class="why">Светлый знак в нижнем углу, снизу лёгкое затемнение под текст. Горы здесь фон, не сам знак.</p>
+        <div id="viewPhoto"></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-carrier="photo" style="margin-top:10px">Скачать чертёж</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="sizes" id="razmery">
+    <div class="wrap">
+      <h2>От вкладки до аватара</h2>
+      <p class="lead">Полоса проверяет форму знака: плитки по очереди светлые и тёмные. Если ваша линия слишком близка к фону, об этом пишет строка под большим знаком, а не эта полоса.</p>
+      <div class="size-strip" id="sizeStrip"></div>
+      <p class="lead" style="margin-top:18px">До 24 точек серпантин уже спорит сам с собой. Для вкладки телефона берите ступени или три вершины — это отдельные знаки, не уменьшенная копия.</p>
+    </div>
+  </section>
+
+  <section class="block" id="pravila">
+    <div class="wrap">
+      <h2>Что уже решено, пока знак выбирают</h2>
+      <div class="rules">
+        <div class="rule yes">
+          <h3>Берём</h3>
+          <ul>
+            <li>Серпантин со стрелкой — главный кандидат на знак маршрута.</li>
+            <li>«Плоско, потом вверх» — если нужен спокойный жест рядом с крупным именем.</li>
+            <li>Ступени и три вершины — для 16 точек, где маршрут рассыпается.</li>
+            <li>Букву К — для кружка в чате и нашивки.</li>
+            <li>Русскую шапку без английского имени. Постоянная фраза — «Не по прямой».</li>
+            <li>На ткани одну сплошную линию. Пунктир — только крупно, от плаката.</li>
+          </ul>
+        </div>
+        <div class="rule no">
+          <h3>Не берём</h3>
+          <ul>
+            <li>Равные острые зигзаги: это молния или буква Z, не тропа.</li>
+            <li>Сцепленные треугольники: картинка гор спорит со старым тяжёлым смыслом.</li>
+            <li>Пунктир в шапке, во вкладке и на нашивке.</li>
+            <li>Два имени в одной шапке. Слова «равнины», «покорители», «без дивана».</li>
+            <li>Обычный рыжий на тёмно-зелёном: его почти не видно. На тёмном — светлее.</li>
+          </ul>
+        </div>
+        <div class="rule wide">
+          <h3>Где какое имя</h3>
+          <table>
+            <thead><tr><th>Где</th><th>Что пишем</th></tr></thead>
+            <tbody>
+              <tr><td>Сайт по-русски, реклама, разговор</td><td><b>Крутая тропа</b><br>от прогулки до восхождения</td></tr>
+              <tr><td>Нашивка, наклейка, ник чата</td><td><b>NO FLAT</b></td></tr>
+              <tr><td>Английская страница</td><td><b>No Flat Club</b><br>from a walk to a summit</td></tr>
+            </tbody>
+          </table>
+          <div class="swatches" style="margin-top:14px">
+            <button class="swatch" type="button" data-hex="#1F4D45"><i style="background:#1F4D45"></i>Хвоя #1F4D45</button>
+            <button class="swatch" type="button" data-hex="#C4411A"><i style="background:#C4411A"></i>Терракота #C4411A</button>
+            <button class="swatch" type="button" data-hex="#D4785C"><i style="background:#D4785C"></i>Светлый рыжий #D4785C</button>
+            <button class="swatch" type="button" data-hex="#F6F3EE"><i style="background:#F6F3EE"></i>Тёплый фон #F6F3EE</button>
+            <button class="swatch" type="button" data-hex="#1A201E"><i style="background:#1A201E"></i>Уголь #1A201E</button>
+            <button class="swatch" type="button" data-hex="#E2D8C8"><i style="background:#E2D8C8"></i>Песок #E2D8C8</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Крутая тропа · No Flat Club</b><br>от прогулки до восхождения</div>
+    <div style="max-width:56ch">Эскизы нарисованы на этой странице. Финальный чертёж собирает дизайнер. На сайте пока рабочее имя «Тропа». 24.11.2026.</div>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:90px 20px;text-align:center">Чтобы крутить знак и скачивать файл, нужно включить JavaScript.</p></noscript>
+
+<script>
+"use strict";
+var THEMES = {
+  warm:{ bg:"#F6F3EE", ink:"#1F4D45", accent:"#C4411A" },
+  pine:{ bg:"#1F4D45", ink:"#F6F3EE", accent:"#D4785C" },
+  mono:{ bg:"#F6F3EE", ink:"#1A201E", accent:"#1A201E" },
+  inv: { bg:"#1A201E", ink:"#F6F3EE", accent:"#F6F3EE" }
+};
+var ORDER = ["serpent","flat","stairs","k","peaks"];
+var FILES = {
+  serpent:"krutaya-tropa-serpentin",
+  flat:"krutaya-tropa-plosko",
+  stairs:"krutaya-tropa-stupeni",
+  k:"krutaya-tropa-bukva-k",
+  peaks:"krutaya-tropa-vershiny"
+};
+var CUES = {
+  serpent:["кольцо — «вы здесь»","скругление — не молния","сжатие кверху — склон","стрелка — конец линии"],
+  flat:["сначала плоско","один слом","дальше только вверх","в кружке читается сразу"],
+  stairs:["шаг за шагом","для вкладки 16 px","стрелка смотрит вдоль тропы","на ткани проще серпантина"],
+  k:["буква имени","верхний рукав — к вершине","рыжая точка — цель","круг — для аватара"],
+  peaks:["три отдельные горы","просвет обязателен","точка только на верхней","в мелком размере не слипается"]
+};
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function rnd(a,b){ return a + Math.random() * (b - a); }
+var MARKS = {
+  serpent:{
+    name:"Серпантин", role:"основной маршрут",
+    def:{ legs:3, amplitude:40, perspective:22, rounding:7, stroke:7, ring:7, arrowAngle:30, finish:"arrow", dash:false, baseline:false },
+    rand:function(){ return { legs:Math.random()<0.55?3:4, amplitude:Math.round(rnd(32,50)), perspective:Math.round(rnd(8,36)), rounding:Math.round(rnd(4,10)*10)/10, stroke:Math.round(rnd(6,8.5)*10)/10, ring:Math.round(rnd(5,9)*10)/10, arrowAngle:Math.round(rnd(24,36)), finish:"arrow", dash:false, baseline:false }; }
+  },
+  flat:{
+    name:"Плоско, потом вверх", role:"спокойный жест",
+    def:{ flat:46, climb:36, angle:58, rounding:8, stroke:8, ring:0, arrowAngle:30, finish:"arrow" },
+    rand:function(){ return { flat:Math.round(rnd(34,52)), climb:Math.round(rnd(28,44)), angle:Math.round(rnd(50,72)), rounding:Math.round(rnd(4,12)), stroke:Math.round(rnd(6.5,9.5)*10)/10, ring:Math.random()<0.35?Math.round(rnd(4,7)):0, arrowAngle:Math.round(rnd(24,36)), finish:"arrow" }; }
+  },
+  stairs:{
+    name:"Ступени", role:"вкладка телефона",
+    def:{ steps:4, tread:16, rise:13, rounding:2.5, stroke:7.5, ring:0, arrowAngle:28, finish:"arrow" },
+    rand:function(){ return { steps:Math.random()<0.5?3:4, tread:Math.round(rnd(12,20)), rise:Math.round(rnd(11,16)), rounding:Math.round(rnd(0,5)*10)/10, stroke:Math.round(rnd(6,9)*10)/10, ring:0, arrowAngle:Math.round(rnd(22,34)), finish:"arrow" }; }
+  },
+  k:{
+    name:"Буква К", role:"аватар и нашивка",
+    def:{ arm:46, reach:34, low:72, join:0, stroke:8, dot:4.2, circle:true },
+    rand:function(){ return { arm:Math.round(rnd(38,56)), reach:Math.round(rnd(28,38)), low:Math.round(rnd(62,88)), join:Math.round(rnd(-6,8)), stroke:Math.round(rnd(7,11)*10)/10, dot:Math.round(rnd(3.5,5.5)*10)/10, circle:true }; }
+  },
+  peaks:{
+    name:"Три вершины", role:"мелкий значок",
+    def:{ gap:8, tall:1.12, stroke:3.4, dot:3.4 },
+    rand:function(){ return { gap:Math.round(rnd(5,12)), tall:Math.round(rnd(0.95,1.3)*100)/100, stroke:Math.round(rnd(2.8,4.6)*10)/10, dot:Math.round(rnd(2.5,4.5)*10)/10 }; }
+  }
+};
+ORDER.forEach(function(id){ MARKS[id].p = clone(MARKS[id].def); });
+
+var FIELDS = {
+  serpent:[
+    {k:"legs", label:"Изломы тропы", min:2, max:5, step:1, fmt:"int"},
+    {k:"amplitude", label:"Ширина нижнего шага", min:24, max:56, step:1, fmt:"int"},
+    {k:"perspective", label:"Сжатие к вершине", min:0, max:50, step:1, fmt:"pct"},
+    {k:"rounding", label:"Скругление поворотов", min:0, max:14, step:0.5, fmt:"px"},
+    {k:"stroke", label:"Толщина линии", min:4, max:11, step:0.5, fmt:"px"},
+    {k:"ring", label:"Кольцо старта", min:0, max:12, step:0.5, fmt:"px"},
+    {k:"arrowAngle", label:"Раствор стрелки", min:18, max:45, step:1, fmt:"deg", need:"arrow"},
+    {type:"seg", label:"Чем заканчивается", options:[["arrow","Стрелка"],["dot","Точка"],["none","Нет"]]},
+    {type:"check", k:"dash", label:"Обход пунктиром", hint:"Только крупный плакат. В шапке, вкладке и на ткани его нет."},
+    {type:"check", k:"baseline", label:"Линия горизонта", hint:"Для рассказа «из плоскости вверх», не для шапки."}
+  ],
+  flat:[
+    {k:"flat", label:"Длина прямой", min:28, max:64, step:1, fmt:"int"},
+    {k:"climb", label:"Длина подъёма", min:22, max:52, step:1, fmt:"int"},
+    {k:"angle", label:"Угол подъёма", min:42, max:80, step:1, fmt:"deg"},
+    {k:"rounding", label:"Скругление слома", min:0, max:16, step:0.5, fmt:"px"},
+    {k:"stroke", label:"Толщина линии", min:5, max:12, step:0.5, fmt:"px"},
+    {k:"ring", label:"Кольцо старта", min:0, max:10, step:0.5, fmt:"px"},
+    {k:"arrowAngle", label:"Раствор стрелки", min:18, max:42, step:1, fmt:"deg", need:"arrow"},
+    {type:"seg", label:"Чем заканчивается", options:[["arrow","Стрелка"],["dot","Точка"]]}
+  ],
+  stairs:[
+    {k:"steps", label:"Число ступеней", min:3, max:5, step:1, fmt:"int"},
+    {k:"tread", label:"Ширина ступени", min:10, max:24, step:1, fmt:"int"},
+    {k:"rise", label:"Высота ступени", min:8, max:20, step:1, fmt:"int"},
+    {k:"rounding", label:"Скругление углов", min:0, max:8, step:0.5, fmt:"px"},
+    {k:"stroke", label:"Толщина линии", min:5, max:11, step:0.5, fmt:"px"},
+    {k:"ring", label:"Кольцо у подножия", min:0, max:9, step:0.5, fmt:"px"},
+    {k:"arrowAngle", label:"Раствор стрелки", min:18, max:42, step:1, fmt:"deg", need:"arrow"},
+    {type:"seg", label:"Чем заканчивается", options:[["arrow","Стрелка"],["dot","Точка"]]}
+  ],
+  k:[
+    {k:"arm", label:"Угол рукавов", min:30, max:64, step:1, fmt:"deg"},
+    {k:"reach", label:"Длина верхнего", min:22, max:42, step:1, fmt:"int"},
+    {k:"low", label:"Длина нижнего", min:55, max:100, step:1, fmt:"pct"},
+    {k:"join", label:"Стык на стволе", min:-12, max:14, step:1, fmt:"int"},
+    {k:"stroke", label:"Толщина", min:6, max:14, step:0.5, fmt:"px"},
+    {k:"dot", label:"Рыжая точка", min:0, max:7, step:0.2, fmt:"px"},
+    {type:"check", k:"circle", label:"Круг вокруг", hint:"Для аватара. Без круга буква живёт и отдельно."}
+  ],
+  peaks:[
+    {k:"gap", label:"Просвет между горами", min:2, max:16, step:1, fmt:"int"},
+    {k:"tall", label:"Высота верхней", min:0.8, max:1.45, step:0.01, fmt:"tall"},
+    {k:"stroke", label:"Толщина линии", min:2, max:7, step:0.2, fmt:"px"},
+    {k:"dot", label:"Точка на вершине", min:0, max:6, step:0.2, fmt:"px"}
+  ]
+};
+
+var ui = { theme:"warm", ink:"#1F4D45", accent:"#C4411A", clear:false, guides:false, grid:false, probe:24 };
+var active = "serpent";
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(id){ return document.getElementById(id); };
+var f = function(v){ return Math.round(v * 100) / 100; };
+
+function colors(){ return { bg:THEMES[ui.theme].bg, ink:ui.ink, accent:ui.accent }; }
+function contrast(a, b){
+  function L(hex){
+    var h = String(hex).replace("#","");
+    if (h.length === 3) h = h.split("").map(function(ch){ return ch + ch; }).join("");
+    var n = parseInt(h, 16);
+    function ch(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * ch((n >> 16) & 255) + 0.7152 * ch((n >> 8) & 255) + 0.0722 * ch(n & 255);
+  }
+  var l1 = L(a), l2 = L(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+function ratioText(r){
+  return (Math.round(r * 10) / 10).toFixed(1).replace(".", ",") + " к 1";
+}
+function fit(pts, box){
+  var xs = pts.map(function(q){ return q.x; }), ys = pts.map(function(q){ return q.y; });
+  var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+  var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+  var sc = Math.min(box.w / ((maxX - minX) || 1), box.h / ((maxY - minY) || 1));
+  var ox = box.x + (box.w - (maxX - minX) * sc) / 2 - minX * sc;
+  var oy = box.y + (box.h - (maxY - minY) * sc) / 2 - minY * sc;
+  return pts.map(function(q){ return { x:q.x * sc + ox, y:q.y * sc + oy }; });
+}
+function sub(a, b){ return { x:a.x - b.x, y:a.y - b.y }; }
+function norm(v){ var l = Math.hypot(v.x, v.y) || 1; return { x:v.x / l, y:v.y / l }; }
+function roundedD(pts, r){
+  var d = "M " + f(pts[0].x) + " " + f(pts[0].y);
+  if (r > 0.05 && pts.length > 2){
+    for (var i = 1; i < pts.length - 1; i++){
+      var a = pts[i - 1], v = pts[i], b = pts[i + 1];
+      var la = Math.hypot(a.x - v.x, a.y - v.y), lb = Math.hypot(b.x - v.x, b.y - v.y);
+      if (la < 0.01 || lb < 0.01){ d += " L " + f(v.x) + " " + f(v.y); continue; }
+      var t = Math.min(r, la * 0.45, lb * 0.45);
+      var p1 = { x:v.x + (a.x - v.x) / la * t, y:v.y + (a.y - v.y) / la * t };
+      var p2 = { x:v.x + (b.x - v.x) / lb * t, y:v.y + (b.y - v.y) / lb * t };
+      d += " L " + f(p1.x) + " " + f(p1.y) + " Q " + f(v.x) + " " + f(v.y) + " " + f(p2.x) + " " + f(p2.y);
+    }
+  } else {
+    for (var j = 1; j < pts.length - 1; j++) d += " L " + f(pts[j].x) + " " + f(pts[j].y);
+  }
+  var e = pts[pts.length - 1];
+  return d + " L " + f(e.x) + " " + f(e.y);
+}
+function arrowD(pts, stroke, angleDeg){
+  var tip = pts[pts.length - 1], prev = pts[pts.length - 2];
+  var u = norm(sub(tip, prev));
+  var seg = Math.hypot(tip.x - prev.x, tip.y - prev.y);
+  var L = Math.min(stroke * 1.85 + 3, Math.max(stroke * 1.25, seg * 0.7));
+  var a = angleDeg * Math.PI / 180;
+  function rot(s){ return { x:u.x * Math.cos(s) - u.y * Math.sin(s), y:u.x * Math.sin(s) + u.y * Math.cos(s) }; }
+  var r1 = rot(a), r2 = rot(-a);
+  return "M " + f(tip.x - L * r1.x) + " " + f(tip.y - L * r1.y) + " L " + f(tip.x) + " " + f(tip.y) + " L " + f(tip.x - L * r2.x) + " " + f(tip.y - L * r2.y);
+}
+function ringCenter(pts, ring){
+  var d0 = norm(sub(pts[1], pts[0]));
+  return { x:pts[0].x - d0.x * ring * 0.95, y:pts[0].y - d0.y * ring * 0.95 };
+}
+function trailPoints(p){
+  var n = Math.max(2, Math.round(p.legs));
+  var per = p.perspective / 100;
+  var span = p.amplitude, rise = 17, dir = 1, pts = [{x:0, y:0}], i, prev, last;
+  for (i = 0; i < n; i++){
+    prev = pts[pts.length - 1];
+    last = i === n - 1;
+    pts.push({ x:prev.x + dir * span * (last ? 0.82 : 1), y:prev.y - rise * (last ? 1.12 : 1) });
+    dir *= -1;
+    span *= (1 - per);
+    rise *= (1 - per * 0.55);
+  }
+  return fit(pts, { x:20, y:14, w:56, h:66 });
+}
+function flatPoints(p){
+  var rad = p.angle * Math.PI / 180;
+  var raw = [{x:0, y:0}, {x:p.flat, y:0}, {x:p.flat + Math.cos(rad) * p.climb, y:-Math.sin(rad) * p.climb}];
+  var left = p.ring > 0.4 ? p.ring + 3 : 2;
+  var right = p.finish === "arrow" ? p.stroke * 2.1 + 6 : 4;
+  return fit(raw, { x:8 + left, y:14, w:Math.max(28, 80 - left - right), h:68 });
+}
+function stairsPoints(p){
+  var n = Math.max(3, Math.min(5, Math.round(p.steps)));
+  var pts = [{x:0, y:0}], i, last;
+  for (i = 0; i < n; i++){
+    last = pts[pts.length - 1];
+    pts.push({ x:last.x, y:last.y - p.rise });
+    pts.push({ x:last.x + p.tread, y:last.y - p.rise });
+  }
+  var right = p.finish === "arrow" ? p.stroke * 2.2 + 6 : 3;
+  var left = p.ring > 0.4 ? p.ring * 0.4 : 0;
+  return fit(pts, { x:12 + left, y:14, w:Math.max(30, 72 - right - left), h:68 });
+}
+function drawStroke(pts, p, col){
+  var tip = pts[pts.length - 1], s = "", main = pts, u, r;
+  if (p.ring > 0.4){
+    var c = ringCenter(pts, p.ring);
+    s += '<circle class="ring" cx="' + f(c.x) + '" cy="' + f(c.y) + '" r="' + f(p.ring) + '" fill="none" stroke="' + col.ink + '" stroke-width="' + f(p.stroke) + '"/>';
+  }
+  if (p.finish === "dot"){
+    u = norm(sub(tip, pts[pts.length - 2]));
+    r = p.stroke * 0.9;
+    main = pts.slice();
+    main[main.length - 1] = { x:tip.x - u.x * r * 0.55, y:tip.y - u.y * r * 0.55 };
+  }
+  s += '<path class="main" d="' + roundedD(main, p.rounding || 0) + '" fill="none" stroke="' + col.ink + '" stroke-width="' + f(p.stroke) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  if (p.finish === "arrow"){
+    s += '<path class="head" d="' + arrowD(pts, p.stroke, p.arrowAngle) + '" fill="none" stroke="' + col.accent + '" stroke-width="' + f(p.stroke) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  } else if (p.finish === "dot"){
+    s += '<circle class="head" cx="' + f(tip.x) + '" cy="' + f(tip.y) + '" r="' + f(Math.max(2.2, p.stroke * 0.85)) + '" fill="' + col.accent + '"/>';
+  }
+  return s;
+}
+function drawSerpent(p, col, clean){
+  var pts = trailPoints(p), s = "", a, y;
+  if (!clean && p.baseline){
+    y = p.ring > 0.4 ? ringCenter(pts, p.ring).y : pts[0].y;
+    s += '<line x1="8" y1="' + f(y) + '" x2="88" y2="' + f(y) + '" stroke="' + col.ink + '" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"/>';
+  }
+  if (!clean && p.dash){
+    a = p.ring > 0.4 ? ringCenter(pts, p.ring) : pts[0];
+    s += '<line x1="' + f(a.x) + '" y1="' + f(a.y) + '" x2="' + f(pts[pts.length - 1].x) + '" y2="' + f(pts[pts.length - 1].y) + '" stroke="' + col.ink + '" stroke-opacity=".38" stroke-width="' + f(Math.max(1.2, p.stroke * 0.4)) + '" stroke-dasharray="' + f(p.stroke * 1.15) + " " + f(p.stroke * 0.95) + '" stroke-linecap="round"/>';
+  }
+  return s + drawStroke(pts, p, col);
+}
+function clampIn(pt, cx, cy, rad){
+  var dx = pt.x - cx, dy = pt.y - cy, d = Math.hypot(dx, dy) || 1;
+  if (d <= rad) return pt;
+  return { x:cx + dx / d * rad, y:cy + dy / d * rad };
+}
+function drawK(p, col){
+  var x = 34, top = 22, bot = 76, mid = 49 + p.join;
+  var ang = p.arm * Math.PI / 180;
+  var up = { x:x + Math.cos(ang) * p.reach, y:mid - Math.sin(ang) * p.reach };
+  var dnLen = p.reach * (p.low / 100);
+  var dn = { x:x + Math.cos(ang) * dnLen, y:mid + Math.sin(ang) * dnLen };
+  function limit(pt){
+    if (p.circle) return clampIn(pt, 48, 48, 33);
+    return { x:Math.min(86, Math.max(16, pt.x)), y:Math.min(84, Math.max(14, pt.y)) };
+  }
+  up = limit(up); dn = limit(dn);
+  var dx = up.x - x, dy = up.y - mid, len = Math.hypot(dx, dy) || 1;
+  var back = p.dot > 0.4 ? p.dot + p.stroke * 0.2 : 0;
+  var upLine = { x:x + dx / len * Math.max(4, len - back), y:mid + dy / len * Math.max(4, len - back) };
+  var s = "";
+  if (p.circle) s += '<circle cx="48" cy="48" r="40" fill="none" stroke="' + col.ink + '" stroke-width="' + f(Math.max(1.6, p.stroke * 0.28)) + '"/>';
+  s += '<path class="main" d="M ' + x + " " + bot + " L " + x + " " + top + '" fill="none" stroke="' + col.ink + '" stroke-width="' + f(p.stroke) + '" stroke-linecap="round"/>';
+  s += '<path class="main" d="M ' + x + " " + f(mid) + " L " + f(upLine.x) + " " + f(upLine.y) + '" fill="none" stroke="' + col.ink + '" stroke-width="' + f(p.stroke) + '" stroke-linecap="round"/>';
+  s += '<path class="main" d="M ' + x + " " + f(mid) + " L " + f(dn.x) + " " + f(dn.y) + '" fill="none" stroke="' + col.ink + '" stroke-width="' + f(p.stroke) + '" stroke-linecap="round"/>';
+  if (p.dot > 0.4) s += '<circle class="head" cx="' + f(up.x) + '" cy="' + f(up.y) + '" r="' + f(p.dot) + '" fill="' + col.accent + '"/>';
+  return s;
+}
+function tri(cx, top, w, h){
+  return "M " + f(cx - w / 2) + " " + f(top + h) + " L " + f(cx) + " " + f(top) + " L " + f(cx + w / 2) + " " + f(top + h) + " Z";
+}
+function drawPeaks(p, col){
+  var G = p.gap, Wb = 34, Hb = 30, Ht = 30 * p.tall;
+  var totalW = Wb * 2 + G, totalH = Ht + G + Hb;
+  var sc = Math.min(70 / totalW, 68 / totalH);
+  var wB = Wb * sc, hB = Hb * sc, wT = Wb * sc, hT = Ht * sc, g = G * sc;
+  var tw = wB * 2 + g, th = hT + g + hB;
+  var x0 = (96 - tw) / 2, y0 = (96 - th) / 2 + 1;
+  var sw = p.stroke;
+  var attr = ' fill="none" stroke="' + col.ink + '" stroke-width="' + f(sw) + '" stroke-linejoin="round" stroke-linecap="round"';
+  var s = '<path d="' + tri(x0 + wB / 2, y0 + hT + g, wB, hB) + '"' + attr + '/>';
+  s += '<path d="' + tri(x0 + wB + g + wB / 2, y0 + hT + g, wB, hB) + '"' + attr + '/>';
+  s += '<path class="main" d="' + tri(x0 + tw / 2, y0, wT, hT) + '"' + attr + '/>';
+  if (p.dot > 0.3) s += '<circle class="head" cx="' + f(x0 + tw / 2) + '" cy="' + f(y0 + p.dot + sw * 0.55) + '" r="' + f(p.dot) + '" fill="' + col.accent + '"/>';
+  return s;
+}
+function draw(id, p, col, clean){
+  if (id === "serpent") return drawSerpent(p, col, clean);
+  if (id === "flat") return drawStroke(flatPoints(p), p, col);
+  if (id === "stairs") return drawStroke(stairsPoints(p), p, col);
+  if (id === "k") return drawK(p, col);
+  return drawPeaks(p, col);
+}
+function overlays(col){
+  var s = "", i;
+  if (ui.grid){
+    for (i = 8; i < 96; i += 8){
+      s += '<line x1="' + i + '" y1="0" x2="' + i + '" y2="96" stroke="' + col.ink + '" stroke-opacity=".16" stroke-width=".45"/>';
+      s += '<line x1="0" y1="' + i + '" x2="96" y2="' + i + '" stroke="' + col.ink + '" stroke-opacity=".16" stroke-width=".45"/>';
+    }
+  }
+  if (ui.guides){
+    s += '<line x1="48" y1="6" x2="48" y2="90" stroke="' + col.accent + '" stroke-opacity=".7" stroke-width=".7" stroke-dasharray="2 2"/>';
+    s += '<line x1="6" y1="48" x2="90" y2="48" stroke="' + col.accent + '" stroke-opacity=".7" stroke-width=".7" stroke-dasharray="2 2"/>';
+  }
+  if (ui.clear) s += '<rect x="8" y="8" width="80" height="80" fill="none" stroke="' + col.accent + '" stroke-width=".8" stroke-dasharray="3 2"/>';
+  return s;
+}
+function markSVG(id, p, col, o){
+  o = o || {};
+  var inner = draw(id, p, col, !!o.clean);
+  var extra = o.screen ? overlays(col) : "";
+  var bg = o.bare ? "" : '<rect width="96" height="96" fill="' + col.bg + '"/>';
+  var size = o.px ? 'width="' + o.px + '" height="' + o.px + '"' : (o.fluid ? 'width="100%"' : 'width="100%" height="100%"');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" ' + size + ' role="img" aria-label="' + MARKS[id].name + '">' + bg + inner + extra + "</svg>";
+}
+function currentFileSVG(px){
+  return markSVG(active, MARKS[active].p, colors(), { px:px || 512 });
+}
+function sheetSVG(){
+  var col = colors();
+  var cells = ORDER.map(function(id, i){
+    var x = 36 + i * 236;
+    var pic = markSVG(id, MARKS[id].p, col, { px:128 });
+    return '<g transform="translate(' + x + ',76)"><rect width="220" height="250" rx="16" fill="#FCFAF6" stroke="#E7E0D2"/>' +
+      '<g transform="translate(46,18)">' + pic + "</g>" +
+      '<text x="110" y="176" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1F4D45">' + MARKS[id].name + "</text>" +
+      '<text x="110" y="198" text-anchor="middle" font-family="Golos Text, Segoe UI, sans-serif" font-size="12" fill="#5B6662">' + MARKS[id].role + "</text></g>";
+  }).join("");
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="360" viewBox="0 0 1240 360">' +
+    '<rect width="1240" height="360" fill="#F6F3EE"/>' +
+    '<text x="36" y="34" font-family="Onest, Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#1F4D45">Крутая тропа · пять знаков</text>' +
+    '<text x="36" y="56" font-family="Golos Text, Segoe UI, sans-serif" font-size="13" fill="#5B6662">Эскиз лаборатории, 24.11.2026. На сайте имя пока «Тропа».</text>' +
+    cells + "</svg>";
+}
+function readable(bg, ink, accent, fallbackInk, fallbackAccent){
+  var out = { bg:bg, ink:ink, accent:accent, swapped:false };
+  if (contrast(ink, bg) < 3){ out.ink = fallbackInk; out.swapped = true; }
+  if (contrast(accent, bg) < 3){ out.accent = fallbackAccent; out.swapped = true; }
+  return out;
+}
+function headerSVG(lang, dark, file){
+  var col = dark
+    ? readable("#1F4D45", ui.ink, ui.accent, "#F6F3EE", "#D4785C")
+    : readable("#F6F3EE", ui.ink, ui.accent, "#1F4D45", "#C4411A");
+  var name = lang === "en" ? "No Flat Club" : "Крутая тропа";
+  var sub = lang === "en" ? "from a walk to a summit" : "от прогулки до восхождения";
+  var links = lang === "en" ? ["Tours", "Club", "Journal"] : ["Туры", "Клуб", "Журнал"];
+  var btn = lang === "en" ? "Join a hike" : "Записаться";
+  var inner = draw(active, MARKS[active].p, col, true);
+  var size = file ? 'width="1400" height="157"' : 'width="100%"';
+  var link = links.map(function(word, i){ return '<text x="' + (560 + i * 78) + '" y="62" font-family="Golos Text, Segoe UI, sans-serif" font-size="15" fill="' + col.ink + '">' + word + "</text>"; }).join("");
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 110" ' + size + ' role="img" aria-label="Шапка">' +
+    '<rect width="980" height="110" fill="' + col.bg + '"/>' +
+    '<svg x="28" y="27" width="56" height="56" viewBox="0 0 96 96">' + inner + "</svg>" +
+    '<text x="98" y="52" font-family="Onest, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="' + col.ink + '">' + name + "</text>" +
+    '<text x="98" y="74" font-family="Golos Text, Segoe UI, sans-serif" font-size="13" fill="' + col.ink + '" opacity=".72">' + sub + "</text>" +
+    link +
+    '<rect x="812" y="34" width="140" height="42" rx="11" fill="#C4411A"/>' +
+    '<text x="882" y="60" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F6F3EE">' + btn + "</text></svg>";
+}
+function patchSVG(file){
+  var col = readable(THEMES[ui.theme].bg, ui.ink, ui.accent, ui.theme === "pine" || ui.theme === "inv" ? "#F6F3EE" : "#1F4D45", ui.theme === "pine" || ui.theme === "inv" ? "#D4785C" : "#C4411A");
+  var inner = draw(active, MARKS[active].p, col, true);
+  var size = file ? 'width="1024" height="1024"' : 'width="100%"';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ' + size + ' role="img" aria-label="Нашивка">' +
+    '<circle cx="100" cy="100" r="97" fill="' + col.bg + '" stroke="' + col.ink + '" stroke-width="4"/>' +
+    '<circle cx="100" cy="100" r="89" fill="none" stroke="' + col.ink + '" stroke-opacity=".35" stroke-width="1.2"/>' +
+    '<path id="arcKT" d="M 38 92 A 62 62 0 0 1 162 92" fill="none"/>' +
+    '<text font-family="Onest, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="' + col.ink + '"><textPath href="#arcKT" startOffset="50%" text-anchor="middle">КРУТАЯ ТРОПА</textPath></text>' +
+    '<svg x="60" y="58" width="80" height="80" viewBox="0 0 96 96">' + inner + "</svg>" +
+    '<text x="100" y="178" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="2.6" fill="' + col.accent + '">NO FLAT</text></svg>';
+}
+function photoSVG(file){
+  var col = { bg:"transparent", ink:"#F6F3EE", accent:"#D4785C" };
+  var inner = draw(active, MARKS[active].p, col, true);
+  var size = file ? 'width="1400" height="671"' : 'width="100%"';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" ' + size + ' role="img" aria-label="Знак на фото">' +
+    "<defs><linearGradient id=\"skyLab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#F3EFE8\"/><stop offset=\"58%\" stop-color=\"#E7CDB4\"/><stop offset=\"100%\" stop-color=\"#C4784E\"/></linearGradient>" +
+    "<linearGradient id=\"fadeLab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"45%\" stop-color=\"#122E29\" stop-opacity=\"0\"/><stop offset=\"100%\" stop-color=\"#122E29\" stop-opacity=\"0.9\"/></linearGradient></defs>" +
+    '<rect width="960" height="460" fill="url(#skyLab)"/>' +
+    '<path d="M0 240 C 160 200 240 280 400 246 C 560 210 640 176 800 206 C 880 222 930 196 960 180 L 960 460 L 0 460 Z" fill="#1F4D45"/>' +
+    '<path d="M0 320 C 180 286 280 340 440 308 C 600 276 700 300 840 274 C 900 262 940 280 960 270 L 960 460 L 0 460 Z" fill="#163B35"/>' +
+    '<path d="M30 300 C 160 268 250 236 390 258 C 530 280 620 230 790 214" fill="none" stroke="#E9DFC9" stroke-width="3" stroke-linecap="round" opacity=".4"/>' +
+    '<rect width="960" height="460" fill="url(#fadeLab)"/>' +
+    '<svg x="36" y="372" width="58" height="58" viewBox="0 0 96 96">' + inner + "</svg>" +
+    '<text x="108" y="398" font-family="Onest, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#F6F3EE">Крутая тропа</text>' +
+    '<text x="108" y="420" font-family="Golos Text, Segoe UI, sans-serif" font-size="13" fill="#E2D8C8">от прогулки до восхождения</text></svg>';
+}
+
+function fieldHTML(id, field){
+  if (field.type === "check"){
+    return '<label class="sw"><span>' + field.label + (field.hint ? "<small>" + field.hint + "</small>" : "") + '</span><input type="checkbox" data-k="' + field.k + '" id="' + id + "-" + field.k + '"><i></i></label>';
+  }
+  if (field.type === "seg"){
+    return '<div class="ctl"><div class="ctl-head"><span>' + field.label + '</span></div><div class="seg">' +
+      field.options.map(function(o){ return '<button type="button" data-finish="' + o[0] + '">' + o[1] + "</button>"; }).join("") +
+      "</div></div>";
+  }
+  var need = field.need ? ' data-need="' + field.need + '"' : "";
+  return '<div class="ctl"' + need + '><div class="ctl-head"><label for="' + id + "-" + field.k + '">' + field.label + '</label><output></output></div>' +
+    '<input type="range" id="' + id + "-" + field.k + '" data-k="' + field.k + '" data-fmt="' + (field.fmt || "") + '" min="' + field.min + '" max="' + field.max + '" step="' + field.step + '"></div>';
+}
+function buildSets(){
+  $("sets").innerHTML = ORDER.map(function(id){
+    return '<div class="set" data-set="' + id + '">' + FIELDS[id].map(function(field){ return fieldHTML(id, field); }).join("") + "</div>";
+  }).join("");
+}
+function fmt(el, v){
+  if ((el.dataset.k === "ring" || el.dataset.k === "dot") && v < 0.4) return "нет";
+  if (el.dataset.fmt === "pct") return Math.round(v) + "%";
+  if (el.dataset.fmt === "px") return (Math.round(v * 10) / 10) + " px";
+  if (el.dataset.fmt === "deg") return Math.round(v) + "°";
+  if (el.dataset.fmt === "int") return String(Math.round(v));
+  if (el.dataset.fmt === "tall") return Math.round(v * 100) + "%";
+  return String(Math.round(v * 10) / 10);
+}
+function sync(){
+  document.querySelectorAll(".set").forEach(function(el){ el.hidden = el.dataset.set !== active; });
+  document.querySelectorAll("input[data-k]").forEach(function(el){
+    var set = el.closest("[data-set]");
+    if (!set) return;
+    var v = MARKS[set.dataset.set].p[el.dataset.k];
+    if (el.type === "checkbox") el.checked = !!v;
+    else {
+      el.value = v;
+      var out = el.closest(".ctl").querySelector("output");
+      if (out) out.textContent = fmt(el, parseFloat(v));
+    }
+  });
+  document.querySelectorAll("[data-need='arrow']").forEach(function(el){
+    var set = el.closest("[data-set]").dataset.set;
+    el.hidden = MARKS[set].p.finish !== "arrow";
+  });
+  document.querySelectorAll("[data-finish]").forEach(function(b){
+    var set = b.closest("[data-set]").dataset.set;
+    b.classList.toggle("on", MARKS[set].p.finish === b.dataset.finish);
+  });
+  document.querySelectorAll("#themes button").forEach(function(b){ b.classList.toggle("on", b.dataset.theme === ui.theme); });
+  document.querySelectorAll("#markPick button").forEach(function(b){
+    var on = b.dataset.mark === active;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("input[data-ui]").forEach(function(el){
+    if (el.type === "checkbox") el.checked = !!ui[el.dataset.ui];
+    else el.value = ui[el.dataset.ui];
+  });
+  $("probeOut").textContent = ui.probe + " px";
+}
+function sizeVerdict(id, px){
+  var steps = Math.round(MARKS.stairs.p.steps);
+  if (id === "serpent"){
+    if (px >= 32) return ["живёт", "ok-y"];
+    if (px >= 24) return ["на грани", "ok-m"];
+    return ["каша", "ok-n"];
+  }
+  if (id === "flat"){
+    if (px >= 24) return ["живёт", "ok-y"];
+    return ["ещё читается", "ok-m"];
+  }
+  if (id === "stairs"){
+    if (px >= 24) return ["живёт", "ok-y"];
+    if (steps <= 3) return ["берём", "ok-y"];
+    return ["лучше 3 ступени", "ok-m"];
+  }
+  if (id === "k"){
+    if (px >= 32) return ["живёт", "ok-y"];
+    if (px >= 24) return ["на грани", "ok-m"];
+    return ["круг без буквы", "ok-n"];
+  }
+  if (px <= 16 && MARKS.peaks.p.gap < 4) return ["слипаются", "ok-n"];
+  if (px <= 16 && MARKS.peaks.p.stroke < 2.4) return ["тонко", "ok-m"];
+  return ["живёт", "ok-y"];
+}
+function renderProbes(){
+  var c = colors();
+  var opp = (ui.theme === "pine" || ui.theme === "inv")
+    ? { bg:"#F6F3EE", ink:"#1F4D45", accent:"#C4411A" }
+    : { bg:"#1F4D45", ink:"#F6F3EE", accent:"#D4785C" };
+  var bad = contrast(c.ink, c.bg) < 3;
+  $("probes").innerHTML =
+    '<div class="probe' + (bad ? " bad" : "") + '"><div>' + markSVG(active, MARKS[active].p, c, { px:ui.probe, clean:true }) + "</div><span>" + (bad ? "плохо видно" : "как в настройке") + " · " + ui.probe + " px</span></div>" +
+    '<div class="probe"><div>' + markSVG(active, MARKS[active].p, opp, { px:ui.probe, clean:true }) + "</div><span>на обратном фоне · " + ui.probe + " px</span></div>";
+}
+function renderSizes(){
+  var bgs = ["#F6F3EE", "#1F4D45", "#F6F3EE", "#1F4D45", "#F6F3EE"];
+  $("sizeStrip").innerHTML = [64, 48, 32, 24, 16].map(function(px, i){
+    var bg = bgs[i];
+    var dark = bg === "#1F4D45";
+    var ink = contrast(ui.ink, bg) >= 3 ? ui.ink : (dark ? "#F6F3EE" : "#1F4D45");
+    var accent = contrast(ui.accent, bg) >= 3 ? ui.accent : (dark ? "#D4785C" : "#C4411A");
+    var use = { bg:bg, ink:ink, accent:accent };
+    var pair = sizeVerdict(active, px);
+    var pad = Math.max(8, Math.round(px * 0.28));
+    return '<div class="size-item"><div class="size-box" style="background:' + bg + ";padding:" + pad + 'px">' +
+      markSVG(active, MARKS[active].p, use, { px:px, clean:true }) +
+      '</div><span class="lb">' + px + ' px</span><span class="ok ' + pair[1] + '">' + pair[0] + "</span></div>";
+  }).join("");
+}
+function renderCarriers(){
+  $("viewRu").innerHTML = headerSVG("ru", false, false);
+  $("viewEn").innerHTML = headerSVG("en", false, false);
+  $("viewDark").innerHTML = headerSVG("ru", true, false);
+  $("viewPatch").innerHTML = patchSVG(false);
+  $("viewPhoto").innerHTML = photoSVG(false);
+  var theme = THEMES[ui.theme];
+  var custom = ui.ink.toLowerCase() !== theme.ink.toLowerCase() || ui.accent.toLowerCase() !== theme.accent.toLowerCase();
+  var light = readable("#F6F3EE", ui.ink, ui.accent, "#1F4D45", "#C4411A");
+  var dark = readable("#1F4D45", ui.ink, ui.accent, "#F6F3EE", "#D4785C");
+  var notes = [];
+  if (custom && light.swapped) notes.push("На светлой шапке ваши цвета сливаются — там стоят запасные, фирменные.");
+  if (custom && dark.swapped) notes.push("На тёмной шапке ваши цвета сливаются — линия стала светлой, точка светлее.");
+  $("carrierNote").textContent = notes.join(" ");
+}
+var toastT;
+function toast(html){
+  var t = $("toast");
+  t.innerHTML = html;
+  t.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+}
+function copyText(text){
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+  fallbackCopy(text);
+  return Promise.resolve();
+}
+function saveText(name, text){
+  var blob = new Blob([text], { type:"image/svg+xml" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+}
+function savePNG(svg, name){
+  var url = URL.createObjectURL(new Blob([svg], { type:"image/svg+xml" }));
+  var img = new Image();
+  img.onload = function(){
+    var canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1024;
+    canvas.getContext("2d").drawImage(img, 0, 0, 1024, 1024);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(function(b){
+      if (!b){ toast("Картинку собрать не удалось"); return; }
+      var u = URL.createObjectURL(b);
+      var a = document.createElement("a");
+      a.href = u; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 1500);
+      toast("Картинка сохранена, 1024 точки");
+    });
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast("Картинку собрать не удалось"); };
+  img.src = url;
+}
+function animateStage(){
+  if (reduced) return;
+  document.querySelectorAll("#stage path.main").forEach(function(path, i){
+    var L = path.getTotalLength();
+    path.style.strokeDasharray = L;
+    path.style.strokeDashoffset = L;
+    path.getBoundingClientRect();
+    path.style.transition = "stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) " + (i * 0.08) + "s";
+    path.style.strokeDashoffset = "0";
+    setTimeout(function(){ if (path.isConnected){ path.style.strokeDasharray = "none"; path.style.transition = ""; } }, 1400);
+  });
+}
+function render(animate){
+  sync();
+  var c = colors();
+  var p = MARKS[active].p;
+  $("stage").innerHTML = markSVG(active, p, c, { screen:true });
+  $("heroMark").innerHTML = markSVG(active, p, c, { fluid:true });
+  $("heroCard").style.background = c.bg;
+  $("heroName").textContent = MARKS[active].name;
+  $("heroName").style.color = c.accent;
+  $("metaName").textContent = MARKS[active].name;
+  var lineR = contrast(c.ink, c.bg), dotR = contrast(c.accent, c.bg);
+  $("metaContrast").textContent = "линия " + ratioText(lineR) + " · точка " + ratioText(dotR);
+  $("warn").hidden = lineR >= 3;
+  $("topMark").innerHTML = markSVG(active, p, { bg:"#F6F3EE", ink:"#1F4D45", accent:"#C4411A" }, { bare:true, px:32, clean:true });
+  ORDER.forEach(function(id){
+    var mini = document.querySelector('[data-mark="' + id + '"] .mk');
+    if (mini) mini.innerHTML = markSVG(id, MARKS[id].p, { bg:"#F6F3EE", ink:"#1F4D45", accent:"#C4411A" }, { bare:true, px:32, clean:true });
+    var preview = document.querySelector('[data-preview="' + id + '"]');
+    if (preview){
+      preview.innerHTML = markSVG(id, MARKS[id].p, c, { px:150 });
+      preview.parentElement.classList.toggle("on", id === active);
+    }
+  });
+  $("cues").innerHTML = CUES[active].map(function(t){ return '<span class="cue">' + t + "</span>"; }).join("");
+  renderProbes();
+  renderCarriers();
+  renderSizes();
+  if (animate) animateStage();
+}
+
+buildSets();
+function onPanelControl(e){
+  var t = e.target;
+  if (t.dataset.k){
+    var set = t.closest("[data-set]");
+    if (!set) return;
+    MARKS[set.dataset.set].p[t.dataset.k] = t.type === "checkbox" ? t.checked : parseFloat(t.value);
+    render(false);
+  } else if (t.dataset.ui){
+    ui[t.dataset.ui] = t.type === "checkbox" ? t.checked : (t.type === "range" ? parseFloat(t.value) : t.value);
+    render(false);
+  }
+}
+$("panel").addEventListener("input", onPanelControl);
+$("panel").addEventListener("change", onPanelControl);
+$("panel").addEventListener("click", function(e){
+  var fin = e.target.closest("[data-finish]");
+  if (fin){
+    MARKS[fin.closest("[data-set]").dataset.set].p.finish = fin.dataset.finish;
+    render(false);
+    return;
+  }
+  var mk = e.target.closest("[data-mark]");
+  if (mk){ active = mk.dataset.mark; render(true); return; }
+  var th = e.target.closest("[data-theme]");
+  if (th){
+    ui.theme = th.dataset.theme;
+    ui.ink = THEMES[ui.theme].ink;
+    ui.accent = THEMES[ui.theme].accent;
+    render(false);
+  }
+});
+function downloadCurrent(){
+  saveText(FILES[active] + ".svg", currentFileSVG(512));
+  toast("Чертёж сохранён");
+}
+function downloadSheet(){
+  saveText("krutaya-tropa-pyat-znakov.svg", sheetSVG());
+  toast("Лист из пяти сохранён");
+}
+$("btnReset").addEventListener("click", function(){
+  MARKS[active].p = clone(MARKS[active].def);
+  ui.theme = "warm"; ui.ink = THEMES.warm.ink; ui.accent = THEMES.warm.accent;
+  ui.clear = false; ui.guides = false; ui.grid = false;
+  render(true);
+  toast("Форма и цвет — как в рекомендации");
+});
+$("btnRand").addEventListener("click", function(){
+  var next = MARKS[active].rand();
+  Object.keys(next).forEach(function(k){ MARKS[active].p[k] = next[k]; });
+  render(true);
+  toast("Случайная форма — крутите дальше");
+});
+$("btnCopy").addEventListener("click", function(){
+  copyText(currentFileSVG(512)).then(function(){ toast("Чертёж скопирован"); });
+});
+$("btnSvg").addEventListener("click", downloadCurrent);
+$("btnTop").addEventListener("click", downloadCurrent);
+$("btnPng").addEventListener("click", function(){ savePNG(currentFileSVG(1024), FILES[active] + ".png"); });
+$("btnSheet").addEventListener("click", downloadSheet);
+$("btnSheetHero").addEventListener("click", downloadSheet);
+$("cards").addEventListener("click", function(e){
+  var btn = e.target.closest("button");
+  if (!btn) return;
+  var id = btn.closest("[data-id]").dataset.id;
+  if (btn.dataset.act === "lab"){
+    active = id;
+    render(true);
+    $("lab").scrollIntoView({ behavior:reduced ? "auto" : "smooth" });
+    toast(MARKS[id].name + " — в настройке");
+  } else if (btn.dataset.act === "svg"){
+    saveText(FILES[id] + ".svg", markSVG(id, MARKS[id].p, colors(), { px:512 }));
+    toast("Чертёж «" + MARKS[id].name + "» сохранён");
+  } else if (btn.dataset.act === "png"){
+    savePNG(markSVG(id, MARKS[id].p, colors(), { px:1024 }), FILES[id] + ".png");
+  }
+});
+document.body.addEventListener("click", function(e){
+  var carrier = e.target.closest("[data-carrier]");
+  if (carrier){
+    var kind = carrier.dataset.carrier;
+    var file = kind === "ru" ? headerSVG("ru", false, true)
+      : kind === "en" ? headerSVG("en", false, true)
+      : kind === "dark" ? headerSVG("ru", true, true)
+      : kind === "patch" ? patchSVG(true)
+      : photoSVG(true);
+    var name = kind === "ru" ? "krutaya-tropa-shapka-ru.svg"
+      : kind === "en" ? "krutaya-tropa-shapka-en.svg"
+      : kind === "dark" ? "krutaya-tropa-shapka-temnaya.svg"
+      : kind === "patch" ? "krutaya-tropa-nashivka.svg"
+      : "krutaya-tropa-na-foto.svg";
+    saveText(name, file);
+    toast("Чертёж сохранён");
+    return;
+  }
+  var hex = e.target.closest("[data-hex]");
+  if (hex) copyText(hex.dataset.hex).then(function(){ toast("Цвет <b>" + hex.dataset.hex + "</b> скопирован"); });
+});
+var navLinks = Array.prototype.slice.call(document.querySelectorAll(".topnav a"));
+function onScroll(){
+  var y = window.scrollY + 100, current = navLinks[0];
+  navLinks.forEach(function(a){
+    var s = document.querySelector(a.getAttribute("href"));
+    if (s && s.offsetTop <= y) current = a;
+  });
+  navLinks.forEach(function(a){ a.classList.toggle("active", a === current); });
+}
+window.addEventListener("scroll", onScroll, { passive:true });
+render(true);
+onScroll();
+</script>
+</body>
+</html>

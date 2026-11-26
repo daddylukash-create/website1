@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#F6F3EE"/>
+  <!-- крокс, профиль: низкий, длинный, круглый -->
+  <path d="M46 168 L46 150 C46 128 62 114 88 110 L146 102 C170 98 186 110 188 132 L188 168 Z"
+        fill="#1F4D45"/>
+  <!-- дырки на подъёме -->
+  <g fill="#F6F3EE">
+    <circle cx="96" cy="128" r="7"/>
+    <circle cx="120" cy="124" r="7"/>
+    <circle cx="144" cy="122" r="7"/>
+    <circle cx="166" cy="126" r="6"/>
+  </g>
+  <!-- пятка-ремешок -->
+  <path d="M188 128 C 202 138 202 160 190 168" fill="none" stroke="#1F4D45" stroke-width="10" stroke-linecap="round"/>
+  <!-- подошва -->
+  <rect x="40" y="164" width="154" height="18" rx="9" fill="#C4411A"/>
+</svg>

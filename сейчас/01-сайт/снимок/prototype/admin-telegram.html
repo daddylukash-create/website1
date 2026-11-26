@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет админки: отправка в Telegram — Тропа</title>
+<link rel="stylesheet" href="proto-admin.css">
+</head>
+<body>
+<div class="wp">
+  <aside class="wp-menu" aria-label="Меню админки (макет)">
+    <div class="wp-menu__brand">Тропа · админка</div>
+    <ul>
+      <li><a href="#">Консоль</a></li>
+      <li class="is-current"><a href="#" data-tab="editor">Новости</a></li>
+      <li><a href="#">Туры</a></li>
+      <li><a href="#">Выезды</a></li>
+      <li><a href="#">Брони</a></li>
+      <li><a href="#">Команда</a></li>
+      <li class="wp-menu__group">Тропа</li>
+      <li><a href="#" data-tab="settings">Настройки</a></li>
+      <li><a href="#" data-tab="digest">Telegram-канал</a></li>
+    </ul>
+    <a class="wp-menu__back" href="index.html">← Вернуться на сайт</a>
+  </aside>
+
+  <div class="wp-main">
+    <div class="proto-note">Это макет для согласования: так будет выглядеть админка WordPress. Кнопки работают понарошку — в канал ничего не уходит.</div>
+
+    <nav class="wp-tabs" role="tablist" aria-label="Экраны макета">
+      <button type="button" role="tab" data-tab="editor" aria-selected="true">Новость: отправка в канал</button>
+      <button type="button" role="tab" data-tab="digest" aria-selected="false">Расписание на месяц</button>
+      <button type="button" role="tab" data-tab="settings" aria-selected="false">Подключение канала</button>
+    </nav>
+
+    <!-- Экран 1. Редактор новости -->
+    <section class="wp-screen is-active" data-screen="editor" aria-label="Редактор новости">
+      <h1>Редактировать новость</h1>
+      <div class="editor">
+        <div class="editor__main">
+          <label class="wp-field">
+            <span class="screen-reader-text">Заголовок</span>
+            <input class="editor__title" id="f-title" type="text" value="День рождения клуба: праздничный выезд в Дагестан по специальной цене">
+          </label>
+          <div class="wp-box">
+            <h2 class="wp-box__head">Текст новости</h2>
+            <textarea id="f-content" rows="9" aria-label="Текст новости">Клубу «Тропа» исполняется 12 лет! Отмечаем, как умеем, — в горах. С 20 по 22 марта едем в Дагестан: Сулакский каньон, бархан Сарыкум и ужин в старинном ауле. Для участников клуба — специальная цена 14 900 ₽ вместо 22 000 ₽. Подойдёт новичкам: маршруты лёгкие, переезды короткие.</textarea>
+          </div>
+          <div class="wp-box">
+            <h2 class="wp-box__head">Краткое описание <small>(используется в карточке новости и в посте)</small></h2>
+            <textarea id="f-excerpt" rows="3" aria-label="Краткое описание">Клубу 12 лет! 20–22 марта едем в Дагестан: Сулакский каньон, бархан Сарыкум и праздничный ужин. Для участников клуба — 14 900 ₽ вместо 22 000 ₽.</textarea>
+          </div>
+        </div>
+
+        <div class="editor__side">
+          <div class="wp-box">
+            <h2 class="wp-box__head">Публикация</h2>
+            <div class="wp-box__body">
+              <p>Статус: <strong id="post-status">Черновик</strong></p>
+              <div class="wp-row">
+                <button class="wp-btn" type="button" id="btn-save">Сохранить черновик</button>
+                <button class="wp-btn wp-btn--primary" type="button" id="btn-publish">Опубликовать</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wp-box wp-box--tg">
+            <h2 class="wp-box__head"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Telegram-канал</h2>
+            <div class="wp-box__body">
+              <div id="tg-notice" class="wp-notice" hidden></div>
+              <p id="tg-sent" class="tg-sent" hidden>✓ Уже в канале · <a href="#" id="tg-open">открыть пост</a></p>
+              <label class="wp-check" id="tg-check-wrap"><input type="checkbox" id="tg-send" checked> <strong id="tg-send-label">Отправить в Телеграм при публикации</strong></label>
+              <label class="wp-field">
+                <strong>Свой текст для канала</strong>
+                <textarea id="tg-text" rows="4" placeholder="Пусто — текст соберётся сам из краткого описания"></textarea>
+                <small class="wp-help">Заголовок, кнопка-ссылка и подпись добавятся автоматически.</small>
+              </label>
+              <label class="wp-check"><input type="checkbox" id="tg-photo" checked> Приложить изображение записи</label>
+              <p class="wp-help" id="tg-count"></p>
+              <div class="wp-row" id="tg-actions" hidden>
+                <button class="wp-btn wp-btn--primary" type="button" id="tg-now">Отправить сейчас</button>
+                <button class="wp-btn wp-btn--primary" type="button" id="tg-update" hidden>Обновить пост в канале</button>
+                <button class="wp-btn" type="button" id="tg-resend" hidden>Отправить заново</button>
+              </div>
+              <details class="tg-log" id="tg-log-wrap" hidden><summary>История отправок</summary><ul id="tg-log"></ul></details>
+            </div>
+          </div>
+
+          <div class="wp-box">
+            <h2 class="wp-box__head">Изображение записи</h2>
+            <div class="wp-box__body"><img class="wp-thumb" src="../wp-content/themes/tropa/assets/img/caucasus.svg" alt="Миниатюра: горы Кавказа"></div>
+          </div>
+        </div>
+
+        <div class="editor__preview">
+          <p class="preview-label">Так пост увидят подписчики</p>
+          <div class="phone">
+            <div class="phone__bar"><span class="phone__avatar" aria-hidden="true">Т</span><span><strong>Тропа · клуб походов</strong><small>2 480 подписчиков</small></span></div>
+            <div class="phone__chat">
+              <div class="tg-post">
+                <img class="tg-post__photo" id="pv-photo" src="../wp-content/themes/tropa/assets/img/caucasus.svg" alt="">
+                <div class="tg-post__text" id="pv-text"></div>
+                <div class="tg-post__meta"><span id="pv-views"></span><span id="pv-time">черновик</span></div>
+              </div>
+              <a class="tg-post__btn" href="news.html#post" target="_blank" rel="noopener" id="pv-btn">Подробнее на сайте ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 2. Расписание на месяц -->
+    <section class="wp-screen" data-screen="digest" aria-label="Расписание на месяц">
+      <h1>Telegram-канал</h1>
+      <div id="dg-notice" class="wp-notice" hidden></div>
+      <p>Канал: <strong>@tropa_club</strong> <button class="wp-btn" type="button" id="dg-check">Проверить подключение</button></p>
+      <div class="digest">
+        <div>
+          <h2>Расписание на месяц</h2>
+          <div class="wp-row">
+            <label for="dg-month">Месяц:</label>
+            <select id="dg-month"></select>
+          </div>
+          <textarea id="dg-text" rows="14" aria-label="Текст поста с расписанием"></textarea>
+          <p class="wp-help">Первая строка станет жирным заголовком. Под постом — кнопка на страницу расписания.</p>
+          <button class="wp-btn wp-btn--primary" type="button" id="dg-send">Отправить в канал</button>
+        </div>
+        <div>
+          <p class="preview-label">Предпросмотр</p>
+          <div class="phone phone--short">
+            <div class="phone__chat">
+              <div class="tg-post"><div class="tg-post__text" id="dg-pv"></div><div class="tg-post__meta"><span></span><span>сейчас</span></div></div>
+              <span class="tg-post__btn">Подробнее на сайте ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h2>Последние публикации</h2>
+      <table class="wp-table">
+        <thead><tr><th>Когда</th><th>Что</th><th>Результат</th><th>Кто</th></tr></thead>
+        <tbody id="journal">
+          <tr><td>17.11.2026 12:04</td><td>Открыли запись на Камчатку-2027</td><td class="ok">Отправлено</td><td>Анна (менеджер)</td></tr>
+          <tr><td>12.11.2026 09:30</td><td>Осетия: Цейское ущелье — 19–22 декабря</td><td class="ok">Пост обновлён</td><td>Анна (менеджер)</td></tr>
+          <tr><td>01.11.2026 10:00</td><td>Расписание на месяц</td><td class="ok">Расписание отправлено</td><td>Администратор</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Экран 3. Настройки -->
+    <section class="wp-screen" data-screen="settings" aria-label="Подключение канала">
+      <h1>Настройки сайта → Telegram-канал</h1>
+      <ol class="steps">
+        <li>В Telegram откройте <strong>@BotFather</strong>, отправьте команду <code>/newbot</code> и скопируйте выданный токен. Можно использовать бота, который уже присылает уведомления о заявках.</li>
+        <li>Откройте свой канал → «Администраторы» → «Добавить администратора» → найдите бота и включите право <strong>«Публикация сообщений»</strong>.</li>
+        <li>Заполните поля ниже и нажмите «Сохранить», затем — «Проверить подключение» в разделе «Тропа → Telegram-канал».</li>
+      </ol>
+      <table class="wp-form">
+        <tr><th><label for="s1">Адрес канала</label></th><td><input id="s1" type="text" value="@tropa_club"><small class="wp-help">Публичный канал — адрес с @, закрытый — числовой ID вида -1001234567890.</small></td></tr>
+        <tr><th><label for="s2">Ссылка на канал для посетителей</label></th><td><input id="s2" type="url" value="https://t.me/tropa_club"><small class="wp-help">Появится кнопка «Подписаться» в новостях и в подвале сайта.</small></td></tr>
+        <tr><th><label for="s3">Токен бота</label></th><td><input id="s3" type="password" placeholder="пусто — бот из вкладки «Уведомления»"></td></tr>
+        <tr><th>Прикладывать фото записи</th><td><label class="wp-check"><input type="checkbox" checked> Да</label></td></tr>
+        <tr><th><label for="s5">Текст кнопки под постом</label></th><td><input id="s5" type="text" value="Подробнее на сайте"></td></tr>
+        <tr><th><label for="s6">Подпись в конце поста</label></th><td><input id="s6" type="text" value="#тропа #походы"></td></tr>
+        <tr><th>Публиковать без звука</th><td><label class="wp-check"><input type="checkbox"> Да</label></td></tr>
+        <tr><th>Галочка «Отправить в Телеграм» включена у новых новостей</th><td><label class="wp-check"><input type="checkbox" checked> Да</label></td></tr>
+      </table>
+      <button class="wp-btn wp-btn--primary" type="button">Сохранить</button>
+    </section>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="admin-telegram.js"></script>
+</body>
+</html>

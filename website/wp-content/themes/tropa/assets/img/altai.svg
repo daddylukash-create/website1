@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a8fb8"/><stop offset="1" stop-color="#d9efe4"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fe3d6"/><stop offset="1" stop-color="#1f9c96"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <path d="M0 520 L220 340 L360 420 L560 260 L760 400 L940 300 L1140 430 L1320 320 L1600 480 V700 H0Z" fill="#6f8fa0"/>
+  <path d="M500 310 L560 260 L620 305 L590 300 L560 320 L530 300Z M880 345 L940 300 L1000 345 L960 335 L940 350 L915 335Z M1270 360 L1320 320 L1370 350 L1340 345 L1320 360Z" fill="#ffffff"/>
+  <path d="M0 640 L240 540 L460 600 L700 520 L940 600 L1180 530 L1400 590 L1600 560 V1000 H0Z" fill="#3f7a4f"/>
+  <path d="M0 760 L300 690 L600 740 L900 680 L1200 740 L1600 690 V1000 H0Z" fill="#2c5e3a"/>
+  <path d="M640 1000 C700 900 880 860 820 780 C780 720 900 690 1000 660 L1040 668 C950 700 860 730 900 790 C960 870 820 920 800 1000Z" fill="url(#river)"/>
+  <g fill="#1f4529">
+    <path d="M140 820 l28 -90 l28 90z"/><path d="M190 840 l24 -76 l24 76z"/><path d="M1340 800 l30 -96 l30 96z"/><path d="M1400 830 l24 -74 l24 74z"/><path d="M1460 812 l26 -84 l26 84z"/>
+  </g>
+</svg>

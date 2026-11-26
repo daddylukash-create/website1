@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#F6F3EE"/>
+  <!-- S-образная тропа: два поворота, как серпантин -->
+  <path d="M46 196 C 92 196 96 158 120 140 C 144 122 148 84 194 56"
+        fill="none" stroke="#1F4D45" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="194" cy="56" r="11" fill="#C4411A"/>
+</svg>

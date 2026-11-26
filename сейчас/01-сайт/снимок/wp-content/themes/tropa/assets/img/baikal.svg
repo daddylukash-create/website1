@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd3f0"/><stop offset="1" stop-color="#e8f6ff"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fc4e6"/><stop offset="1" stop-color="#1b6f9a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <path d="M0 520 L160 470 L300 500 L460 440 L620 490 L780 450 L960 500 L1120 455 L1300 495 L1460 460 L1600 490 V560 H0Z" fill="#8aa6bb"/>
+  <path d="M0 540 L200 510 L380 545 L560 515 L760 548 L980 518 L1200 548 L1420 520 L1600 545 V575 H0Z" fill="#c5d9e6"/>
+  <rect y="570" width="1600" height="430" fill="url(#ice)"/>
+  <g stroke="#e9f8ff" stroke-width="3" fill="none" opacity=".75">
+    <path d="M120 980 L260 820 L240 720 L380 640"/>
+    <path d="M260 820 L420 800 L520 700"/>
+    <path d="M760 1000 L820 860 L980 790 L1040 680"/>
+    <path d="M820 860 L700 760 L720 640"/>
+    <path d="M1300 1000 L1260 880 L1380 760 L1500 720"/>
+    <path d="M1260 880 L1120 840"/>
+  </g>
+  <ellipse cx="1240" cy="620" rx="90" ry="26" fill="#3b5566"/>
+  <path d="M1170 620 L1200 560 L1240 540 L1290 570 L1310 620 Z" fill="#4c6a7c"/>
+</svg>

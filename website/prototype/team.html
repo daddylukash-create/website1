@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Команда гидов и инструкторов — Крутая тропа</title>
+<script src="i18n-en.js"></script><script src="i18n.js"></script>
+<script>(function(){var t;try{t=localStorage.getItem('tropa-theme')}catch(e){}if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="../wp-content/themes/tropa/assets/css/main.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body data-page="team">
+<script src="shell.js"></script>
+<main id="main">
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      <span class="eyebrow">Команда</span>
+      <h1>Гиды и инструкторы</h1>
+      <p class="lead">Каждый гид — с профильным образованием или спортивным разрядом, сертификатом первой помощи и сотнями дней на маршрутах.</p>
+      <h2 class="sr-only">Наши гиды</h2>
+      <div class="grid grid--4" id="team" style="margin-top:32px"></div>
+    </div>
+  </section>
+
+  <!-- Страница гида с календарём -->
+  <section class="section section--alt" id="guide">
+    <div class="container">
+      <p class="muted">Пример страницы гида (в WordPress у каждого гида своя страница):</p>
+      <div class="guide-hero">
+        <div class="guide-card__photo" id="g-photo"></div>
+        <div>
+          <span class="eyebrow" id="g-role"></span>
+          <h2 id="g-name"></h2>
+          <ul class="chips" id="g-badges" style="margin-bottom:20px"></ul>
+          <div class="content"><p id="g-about"></p></div>
+          <h3 style="margin-top:32px">Календарь туров</h3>
+          <div id="guide-deps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="shell.js" data-part="footer"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  var G = PROTO.guides;
+  document.getElementById('team').innerHTML = Object.keys(G).map(function (k) {
+    var g = G[k];
+    return '<a class="guide-card" href="team.html?guide=' + k + '#guide"><div class="guide-card__photo">' + g.initials + '</div><div class="guide-card__body"><h3>' + g.name +
+      '</h3><div class="guide-card__role">' + g.role + '</div><p>' + g.about.split('. ')[0] + '.</p></div></a>';
+  }).join('');
+  var key = new URLSearchParams(location.search).get('guide');
+  if (!G[key]) key = 'volkov';
+  var g = G[key];
+  document.getElementById('g-photo').textContent = g.initials;
+  document.getElementById('g-role').textContent = g.role;
+  document.getElementById('g-name').textContent = g.name;
+  document.getElementById('g-about').textContent = g.about;
+  document.getElementById('g-badges').innerHTML = g.badges.map(function (b) { return '<li class="chip">' + b + '</li>'; }).join('');
+  var mine = PROTO.departures.filter(function (x) { return x.guide === key || x.assistant === key; });
+  document.getElementById('guide-deps').innerHTML = PROTO.render.listHtml(mine, { noGuide: true });
+})();
+</script>
+<script>window.tropaConsent = { version: '1' };</script>
+<script src="../wp-content/plugins/tropa-core/assets/consent.js"></script>
+<script src="../wp-content/themes/tropa/assets/js/main.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

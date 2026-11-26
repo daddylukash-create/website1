@@ -1,0 +1,22 @@
+/* Только для прототипа: ссылка на макет админки в подвале */
+.proto-admin-link { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Запасные стили переключателя языка: основные — в main.css темы. :where() не даёт этим правилам перебить тему */
+:where(.lang-menu) { position: relative; flex: 0 0 auto; }
+:where(.lang-menu > summary) {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--control-sm); padding: 0 14px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text);
+  font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; user-select: none;
+}
+:where(.lang-menu > summary)::-webkit-details-marker { display: none; }
+:where(.lang-menu > summary)::marker { content: ""; }
+:where(.lang-menu > summary:hover) { border-color: var(--text); }
+:where(.lang-menu__globe) { font-size: 16px; line-height: 1; }
+:where(.lang-menu ul) {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 160px; margin: 0; padding: 6px; list-style: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
+}
+:where(.lang-menu a) { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; color: var(--text); text-decoration: none; font-weight: 600; }
+:where(.lang-menu a:hover, .lang-menu a[aria-current="true"]) { background: var(--bg-alt); }
+:where(.has-hero .site-header .lang-menu > summary) { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .4); color: #fff; }
+:where(.has-hero.is-scrolled .site-header .lang-menu > summary, .has-hero.menu-open .site-header .lang-menu > summary) { background: var(--surface); border-color: var(--border); color: var(--text); }

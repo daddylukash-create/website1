@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#F6F3EE"/>
+  <!-- перевал: две разные вершины и пологая седловина между ними -->
+  <polyline points="44,192 72,102 96,146 110,172 134,172 152,142 168,112 196,192"
+            fill="none" stroke="#1F4D45" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="122" cy="172" r="10" fill="#C4411A"/>
+</svg>

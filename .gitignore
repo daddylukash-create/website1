@@ -1,0 +1,25 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets and local configuration
+.env
+.env.*
+*.local.php
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# WordPress runtime data
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# Archives and generated packages
+*.zip
+*.tar
+*.tar.gz

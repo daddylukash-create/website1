@@ -1,0 +1,203 @@
+<?php
+/**
+ * Английские подписи плагина «Тропа — основа сайта»: форма заявки, расписание,
+ * плашка cookie, общие слова (сложность, формы множественного числа, направления).
+ * Ключ — русский текст ровно как в коде (с кавычками «», тире и точками).
+ * %s, %d, %1$s и %% — места для подстановки, их нужно сохранить в переводе.
+ */
+defined( 'ABSPATH' ) || exit;
+
+return array(
+	/* Общее и настройки по умолчанию */
+	'Тропа'                                  => 'Tropa',
+	'клуб активных путешествий'              => 'active travel club',
+	'Язык сайта'                             => 'Site language',
+	'Оплатить онлайн:'                       => 'Pay online:',
+
+	/* Форма заявки */
+	'согласие на обработку персональных данных' => 'consent to the processing of my personal data',
+	'политикой обработки персональных данных'   => 'Personal Data Processing Policy',
+	'Я даю %1$s и ознакомлен(а) с %2$s.'     => 'I give my %1$s and confirm that I have read the %2$s.',
+	'Сайт'                                   => 'Website',
+	'лист ожидания'                          => 'waitlist',
+	'Предварительная заявка отправлена! Мы свяжемся с вами в течение рабочего дня, подтвердим наличие мест и пришлём реквизиты для предоплаты.' => 'Your preliminary booking request has been sent! We will contact you within one business day, confirm availability and send you the payment details for the deposit.',
+	'Спасибо! Заявка отправлена. Менеджер свяжется с вами в течение рабочего дня.' => 'Thank you! Your request has been sent. A manager will contact you within one business day.',
+	'Свободных мест сейчас нет. Мы записали вас в лист ожидания и напишем, если место появится.' => 'There are no free places right now. You are on the waiting list, and we will write if a place opens.',
+	'Дата выезда'                            => 'Departure date',
+	'Тур и дата'                             => 'Tour and date',
+	'Выберите выезд'                         => 'Choose a departure',
+	'Выберите дату'                          => 'Choose a date',
+	'Пока не определился — нужна консультация' => 'Not sure yet — I need advice',
+	'Имя'                                    => 'Name',
+	'Телефон'                                => 'Phone',
+	'Почта'                                  => 'Email',
+	'Укажите почту — пришлём подтверждение'  => 'Please enter your email — we will send you a confirmation',
+	'Письмо с подтверждением придёт в любом случае: это письменный след заявки.' => 'A confirmation email is sent in any case: it is the written record of your request.',
+	'Сейчас на маршруте:'                    => 'Currently on a route:',
+	'вернётся'                               => 'back on',
+	'Сколько человек'                        => 'Number of people',
+	'Комментарий'                            => 'Comment',
+	'Опыт походов, пожелания, вопросы'       => 'Hiking experience, wishes, questions',
+	'Пожелания и вопросы'                    => 'Wishes and questions',
+	'Укажите, ходили ли вы раньше в походы.' => 'Please say whether you have hiked before.',
+	'Еда: клуб кормит'                       => 'Meals: the club cooks',
+	'Еда: готовят сами'                      => 'Meals: the group cooks',
+	'Живая карта: будет'                     => 'Live map: yes',
+	'Живая карта: не будет'                  => 'Live map: no',
+	'Помощник:'                              => 'Assistant:',
+	'Отправить заявку'                       => 'Send request',
+	'Заявка ни к чему не обязывает. Мы свяжемся с вами и ответим на вопросы.' => 'The request is not binding. We will get in touch and answer your questions.',
+
+	/* Ошибки форм */
+	'Не удалось отправить форму. Попробуйте ещё раз.' => 'The form could not be sent. Please try again.',
+	'Страница устарела. Обновите её и отправьте форму снова.' => 'This page has expired. Please refresh it and send the form again.',
+	'Слишком много заявок подряд. Попробуйте через 10 минут или позвоните нам.' => 'Too many requests in a row. Please try again in 10 minutes or give us a call.',
+	'Подтвердите, что вы не робот.'          => 'Please confirm that you are not a robot.',
+	'Укажите имя.'                           => 'Please enter your name.',
+	'Укажите телефон полностью.'             => 'Please enter your full phone number.',
+	'Укажите корректную почту.'              => 'Please enter a valid email address.',
+	'Без согласия на обработку персональных данных мы не можем принять заявку.' => 'We cannot accept your request without your consent to the processing of personal data.',
+	'Подтвердите, что ознакомились с условиями бронирования.' => 'Please confirm that you have read the booking terms.',
+	'Этот выезд недоступен для записи. Выберите другую дату.' => 'This departure is not available for booking. Please choose another date.',
+	'Укажите желаемую дату.'                 => 'Please enter your preferred date.',
+	'Проверьте даты: конец раньше начала или поездка короче срока программы.' => 'Check the dates: the end is before the start, or the trip is shorter than the programme.',
+	'Выберите территорию поездки.'           => 'Please choose the trip region.',
+	'Не удалось сохранить заявку. Позвоните нам, пожалуйста.' => 'We could not save your request. Please give us a call.',
+
+	/* Подсказки для скриптов (main.js, wizard.js) */
+	'Заполните это поле'                     => 'Please fill in this field',
+	'Отправляем…'                            => 'Sending…',
+	'Включить дневную тему'                  => 'Switch to light theme',
+	'Включить ночную тему'                   => 'Switch to dark theme',
+	'Укажите телефон полностью'              => 'Please enter your full phone number',
+	'Укажите примерную дату'                 => 'Please enter an approximate date',
+	'Без согласия мы не можем принять заявку' => 'We cannot accept your request without your consent',
+
+	/* Расписание: места и статусы */
+	'Выезд отменён'                          => 'Departure cancelled',
+	'Запись закрыта'                         => 'Booking closed',
+	'Группа собрана · лист ожидания'         => 'Group full · waitlist',
+	'Осталось %1$d %2$s'                     => 'Only %1$d %2$s left',
+	'Идёт набор'                             => 'Booking open',
+	'В лист ожидания'                        => 'Join the waitlist',
+	'Забронировать'                          => 'Book now',
+	'Открыть тур'                            => 'View tour',
+	'Гид:'                                   => 'Guide:',
+	'от'                                     => 'from',
+
+	/* Расписание: пустой результат */
+	'По выбранным условиям выездов пока нет.' => 'No departures match your selection yet.',
+	'Попробуйте'                             => 'Try',
+	'изменить фильтры'                       => 'changing the filters',
+	'сбросить фильтры'                       => 'resetting the filters',
+	'или'                                    => 'or',
+	'напишите нам'                           => 'write to us',
+
+	/* Расписание: дни недели в календаре */
+	'Пн'                                     => 'Mon',
+	'Вт'                                     => 'Tue',
+	'Ср'                                     => 'Wed',
+	'Чт'                                     => 'Thu',
+	'Пт'                                     => 'Fri',
+	'Сб'                                     => 'Sat',
+	'Вс'                                     => 'Sun',
+
+	/* Расписание: фильтры */
+	'Направление'                            => 'Destination',
+	'Все направления'                        => 'All destinations',
+	'Месяц'                                  => 'Month',
+	'Любой'                                  => 'Any',
+	'Любая'                                  => 'Any',
+	'Формат'                                 => 'Type',
+	'Гид'                                    => 'Guide',
+	'Показать'                               => 'Show',
+	'Найдено:'                               => 'Found:',
+	'Сбросить все фильтры'                   => 'Reset all filters',
+	'Вид расписания'                         => 'Schedule view',
+	'Списком'                                => 'List',
+	'Календарь'                              => 'Calendar',
+
+	/* Сложность */
+	'Сложность'                              => 'Difficulty',
+	'Легко'                                  => 'Easy',
+	'Нормально'                              => 'Moderate',
+	'Средне'                                 => 'Medium',
+	'Сложно'                                 => 'Hard',
+	'Очень сложно'                           => 'Very hard',
+
+	/* Формы множественного числа (tropa_plural: «один» и «много») */
+	'место'                                  => 'seat',
+	'мест'                                   => 'seats',
+	'день'                                   => 'day',
+	'дней'                                   => 'days',
+	'выезд'                                  => 'departure',
+	'выездов'                                => 'departures',
+	'тур'                                    => 'tour',
+	'туров'                                  => 'tours',
+	'года'                                   => 'year',
+	'лет'                                    => 'years',
+	'человек'                                => 'people',
+
+	/* Плашка cookie */
+	'Яндекс.Метрика'                         => 'Yandex Metrica',
+	'Использование cookie'                   => 'Cookie usage',
+	'Мы используем файлы cookie и сервисы аналитики (%s), чтобы сайт работал лучше.' => 'We use cookies and analytics services (%s) to make the website work better.',
+	'Мы используем файлы cookie, чтобы сайт работал лучше.' => 'We use cookies to make the website work better.',
+	'Подробнее — в'                          => 'Learn more in our',
+	'политике cookie'                        => 'cookie policy',
+	'Необходимые — без них сайт не работает' => 'Necessary — the website cannot work without them',
+	'Аналитика — статистика посещений'       => 'Analytics — visit statistics',
+	'Реклама — показ рекламы тем, кто уже был на сайте' => 'Advertising — ads for people who have already visited the website',
+	'Принять все'                            => 'Accept all',
+	'Только необходимые'                     => 'Necessary only',
+	'Настроить'                              => 'Customise',
+	'Сохранить'                              => 'Save',
+
+	/* Конструктор тура: территории и точки въезда */
+	'Эльбрус / КМВ'                          => 'Elbrus / Caucasian Mineral Waters',
+	'Дагестан'                               => 'Dagestan',
+	'Камчатка'                               => 'Kamchatka',
+	'Аэропорт Минеральные Воды'              => 'Mineralnye Vody Airport',
+	'Аэропорт Махачкалы'                     => 'Makhachkala Airport',
+	'Аэропорт Петропавловск-Камчатский'      => 'Petropavlovsk-Kamchatsky Airport',
+	'Доберёмся сами до места сбора'          => 'We will get to the meeting point ourselves',
+
+	/* Конструктор тура: категории услуг */
+	'Трансферы'                              => 'Transfers',
+	'Проживание'                             => 'Accommodation',
+	'Экскурсии'                              => 'Excursions',
+	'Аренда снаряжения'                      => 'Gear rental',
+	'Питание'                                => 'Meals',
+	'Дополнительно'                          => 'Extras',
+
+	/* Конструктор тура: единицы цены */
+	'за человека'                            => 'per person',
+	'за группу'                              => 'per group',
+	'за машину (до 4 чел.)'                  => 'per car (up to 4 people)',
+	'за человека в ночь'                     => 'per person per night',
+	'за номер в ночь (2 чел.)'               => 'per room per night (2 people)',
+	'за человека в день'                     => 'per person per day',
+	'в день'                                 => 'per day',
+
+	/* Демо-направления и виды туров */
+	'Эльбрус'                                => 'Elbrus',
+	'Кавказ'                                 => 'Caucasus',
+	'Осетия'                                 => 'North Ossetia',
+	'Кабардино-Балкария'                     => 'Kabardino-Balkaria',
+	'Байкал'                                 => 'Lake Baikal',
+	'Алтай'                                  => 'Altai',
+	'Крым'                                   => 'Crimea',
+	'Высшая точка России и Европы. Восхождения с юга и севера, акклиматизация, снаряжение в аренду.' => 'The highest peak in Russia and Europe. Ascents from the south and north, acclimatisation, gear for rent.',
+	'Дагестан, Осетия, Кабардино-Балкария: каньоны, древние аулы, ледники и кавказское гостеприимство.' => 'Dagestan, North Ossetia, Kabardino-Balkaria: canyons, ancient mountain villages, glaciers and Caucasian hospitality.',
+	'Сулакский каньон, бархан Сарыкум, аулы-призраки.' => 'Sulak Canyon, the Sarykum dune, ghost villages.',
+	'Цейское и Куртатинское ущелья, Даргавс.' => 'Tsey and Kurtatin gorges, Dargavs.',
+	'Чегем, Безенги, Голубые озёра.'         => 'Chegem, Bezengi, the Blue Lakes.',
+	'Вулканы, гейзеры, медведи и Тихий океан.' => 'Volcanoes, geysers, bears and the Pacific Ocean.',
+	'Прозрачный лёд зимой и Большая Байкальская тропа летом.' => 'Crystal-clear ice in winter and the Great Baikal Trail in summer.',
+	'Белуха, Мультинские озёра, Катунь и бескрайние долины.' => 'Mount Belukha, the Multinskie Lakes, the Katun River and endless valleys.',
+	'Яйлы, каньоны, пещеры и море — круглый год.' => 'Mountain plateaus, canyons, caves and the sea — all year round.',
+	'Поход'                                  => 'Hiking',
+	'Актив-тур'                              => 'Active tour',
+	'Восхождение'                            => 'Climbing',
+	'Праздничный'                            => 'Holiday',
+);

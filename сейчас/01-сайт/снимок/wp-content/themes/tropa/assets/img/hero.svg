@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1e3a"/><stop offset=".45" stop-color="#5a4f84"/><stop offset=".75" stop-color="#ef8a63"/><stop offset="1" stop-color="#ffc98f"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c7aa6"/><stop offset="1" stop-color="#5b5a86"/></linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4470"/><stop offset="1" stop-color="#262a4a"/></linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2240"/><stop offset="1" stop-color="#0c0f22"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="210" cy="120" r="1.6"/><circle cx="460" cy="80" r="1.2"/><circle cx="720" cy="150" r="1.4"/><circle cx="1010" cy="70" r="1.8"/><circle cx="1290" cy="130" r="1.2"/><circle cx="1560" cy="90" r="1.5"/><circle cx="1780" cy="160" r="1.1"/><circle cx="350" cy="210" r="1"/><circle cx="1440" cy="220" r="1"/>
+  </g>
+  <circle cx="1460" cy="520" r="90" fill="#ffe2b8" opacity=".85"/>
+  <path d="M0 660 L220 560 L420 610 L640 450 L800 330 L900 280 L1000 330 L1080 300 L1180 250 L1300 340 L1480 470 L1700 560 L1920 610 V1080 H0Z" fill="url(#m1)"/>
+  <path d="M700 430 L800 330 L900 280 L1000 330 L1080 300 L1180 250 L1300 340 L1360 385 L1270 375 L1200 320 L1130 360 L1070 330 L990 370 L910 320 L840 390 Z" fill="#fbeff0"/>
+  <path d="M0 780 L180 710 L380 750 L560 660 L760 720 L960 640 L1160 720 L1380 650 L1600 730 L1800 690 L1920 720 V1080 H0Z" fill="url(#m2)"/>
+  <path d="M0 900 L260 850 L520 890 L780 830 L1040 880 L1300 830 L1560 880 L1920 840 V1080 H0Z" fill="url(#m3)"/>
+  <g fill="#0c0f22">
+    <path d="M1180 850 l6 -26 l6 26z"/><circle cx="1186" cy="818" r="5"/>
+    <path d="M1206 852 l6 -24 l6 24z"/><circle cx="1212" cy="822" r="4.5"/>
+  </g>
+</svg>

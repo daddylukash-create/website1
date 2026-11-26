@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#F6F3EE"/>
+  <!-- след зверя: широкая подушка и четыре пальца -->
+  <g fill="#1F4D45">
+    <path d="M120 148 C 152 148 172 164 172 182 C 172 198 150 204 120 204 C 90 204 68 198 68 182 C 68 164 88 148 120 148 Z"/>
+    <ellipse cx="80" cy="126" rx="15" ry="19" transform="rotate(-18 80 126)"/>
+    <ellipse cx="108" cy="112" rx="14" ry="19" transform="rotate(-6 108 112)"/>
+    <ellipse cx="138" cy="112" rx="14" ry="19" transform="rotate(6 138 112)"/>
+    <ellipse cx="166" cy="126" rx="15" ry="19" transform="rotate(18 166 126)"/>
+  </g>
+  <!-- терракотовая точка: зверь тоже идёт по этой тропе -->
+  <circle cx="120" cy="180" r="10" fill="#C4411A"/>
+</svg>

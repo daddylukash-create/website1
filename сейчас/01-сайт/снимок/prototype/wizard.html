@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Индивидуальный тур — Тропа</title>
+<script src="i18n-en.js"></script><script src="i18n.js"></script>
+<script>(function(){var t;try{t=localStorage.getItem('tropa-theme')}catch(e){}if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="../wp-content/themes/tropa/assets/css/main.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body data-page="wizard">
+<script src="shell.js"></script>
+<main id="main">
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      <span class="eyebrow">Индивидуальный тур</span>
+      <h1>Соберите свой тур</h1>
+      <p class="lead">Выберите территорию, цель и нужные услуги — увидите ориентировочную стоимость сразу. Менеджер подтвердит цену и детали в течение рабочего дня.</p>
+
+      <div class="js-wizard" style="margin-top:32px">
+        <ol class="wizard__steps">
+          <li>Куда</li><li>Даты и группа</li><li>Прибытие</li><li>Дополнения</li><li>Контакты</li>
+        </ol>
+        <div class="wizard">
+          <form class="form" action="#" method="post" data-success="Спасибо! Заявка на индивидуальный тур отправлена. Менеджер свяжется с вами в течение рабочего дня и пришлёт точный расчёт.">
+            <input type="hidden" name="estimate" value="0">
+            <input type="hidden" name="region" value="">
+
+            <div class="wizard__panel">
+              <h2>Куда едем?</h2>
+              <p class="muted">Сначала территория — от неё зависят цели, трансферы и экскурсии.</p>
+              <div class="wizard-regions" data-render="regions" role="group" aria-label="Территория"></div>
+              <h3 class="addon-cat" style="margin-top:24px">Цель поездки</h3>
+              <div class="option-grid" data-render="packages"></div>
+            </div>
+
+            <div class="wizard__panel">
+              <h2>Когда и сколько вас?</h2>
+              <div class="form-row">
+                <label class="field"><span>Желаемая дата начала <span class="req">*</span></span><input type="date" name="date_from" required data-error="Укажите примерную дату"></label>
+                <label class="field"><span>Дата окончания</span><input type="date" name="date_to"></label>
+              </div>
+              <p class="form-note" data-render="dates" hidden></p>
+              <label class="consent" style="margin:12px 0 20px"><input type="checkbox" name="dates_flexible" value="1"><span>Даты гибкие, ±3 дня</span></label>
+              <div class="form-row">
+                <label class="field"><span>Взрослых</span><input type="number" name="adults" min="1" max="50" value="2"></label>
+                <label class="field"><span>Детей до 14 лет</span><input type="number" name="children" min="0" max="20" value="0"></label>
+              </div>
+              <label class="field" style="margin-top:14px"><span>Опыт группы</span>
+                <select name="level">
+                  <option>Новички — первый поход</option>
+                  <option selected>Есть опыт походов</option>
+                  <option>Есть опыт восхождений</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="wizard__panel">
+              <h2>Как добираетесь?</h2>
+              <p class="muted">Выберите точку прибытия — предложим только подходящие трансферы.</p>
+              <div class="option-grid" data-render="hubs"></div>
+              <div data-render="transfers" style="margin-top:24px"></div>
+            </div>
+
+            <div class="wizard__panel">
+              <h2>Дополнения</h2>
+              <p class="muted">Можно ничего не менять и сразу нажать «Далее» — базовый вариант уже хорош.</p>
+              <div data-render="included"></div>
+              <div data-render="upgrades"></div>
+              <div data-render="services"></div>
+            </div>
+
+            <div class="wizard__panel">
+              <h2>Как с вами связаться?</h2>
+              <div class="form-row">
+                <label class="field"><span>Имя <span class="req">*</span></span><input type="text" name="name" autocomplete="name" required></label>
+                <label class="field"><span>Телефон <span class="req">*</span></span><input type="tel" name="phone" autocomplete="tel" placeholder="+7" required data-error="Укажите телефон полностью"></label>
+              </div>
+              <label class="field" style="margin-top:14px"><span>Почта</span><input type="email" name="email" autocomplete="email"></label>
+              <label class="field" style="margin-top:14px"><span>Пожелания</span><textarea name="comment" placeholder="Например: корпоративный выезд, нужен фотограф и баня каждый вечер"></textarea></label>
+              <label class="consent" style="margin-top:14px"><input type="checkbox" name="consent_pd" value="1" required data-error="Без согласия мы не можем принять заявку"><span>Я даю <a href="#" target="_blank">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="#" target="_blank">политикой</a>.</span></label>
+            </div>
+
+            <div class="wizard__nav">
+              <button class="btn" type="button" data-wizard="prev">← Назад</button>
+              <button class="btn btn--accent" type="button" data-wizard="next">Далее →</button>
+              <button class="btn btn--accent" type="submit" data-wizard="submit">Отправить заявку</button>
+            </div>
+          </form>
+
+          <aside class="box summary">
+            <h3>Ваш тур</h3>
+            <div data-render="summary"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="shell.js" data-part="footer"></script>
+
+<script type="application/json" id="tropa-wizard-config">
+{
+  "currency": "₽",
+  "regions": {
+    "elbrus": "Эльбрус / КМВ",
+    "dagestan": "Дагестан",
+    "kamchatka": "Камчатка"
+  },
+  "hubs": {
+    "elbrus": {
+      "mrv": "Аэропорт Минеральные Воды",
+      "self": "Доберёмся сами до места сбора"
+    },
+    "dagestan": {
+      "mkh": "Аэропорт Махачкалы",
+      "self": "Доберёмся сами до места сбора"
+    },
+    "kamchatka": {
+      "pkc": "Аэропорт Петропавловск-Камчатский",
+      "self": "Доберёмся сами до места сбора"
+    }
+  },
+  "packages": [
+    {
+      "id": 11, "title": "Восхождение на Эльбрус с юга", "region": "elbrus", "region_label": "Эльбрус / КМВ", "days": 9, "base_price": 89000,
+      "summary": "Классический маршрут с акклиматизацией",
+      "included": ["Трансфер Пятигорск — Приэльбрусье — Пятигорск", "Гостиница в Приэльбрусье", "Проживание во всех лагерях и приютах", "Работа гидов (1 на 4 участника)", "Канатные дороги по программе", "Групповое снаряжение"],
+      "upgrades": [
+        { "key": "hotel", "title": "Класс гостиницы в Приэльбрусье", "unit": "person_night", "options": [ { "label": "Стандарт", "price": 0, "note": "2-местный номер, завтраки" }, { "label": "Комфорт", "price": 2500, "note": "Отель 3*, вид на горы" }, { "label": "Премиум", "price": 6500, "note": "Шале, сауна, одноместное размещение" } ] },
+        { "key": "meals", "title": "Питание внизу", "unit": "person_day", "options": [ { "label": "Завтраки", "price": 0 }, { "label": "Полупансион", "price": 1500 }, { "label": "Полный пансион", "price": 2800 } ] }
+      ],
+      "ascent": 1,
+      "services": null
+    },
+    {
+      "id": 12, "title": "Восхождение на Эльбрус с севера", "region": "elbrus", "region_label": "Эльбрус / КМВ", "days": 10, "base_price": 109000, "ascent": 1,
+      "summary": "Дикий маршрут с жизнью в лагере",
+      "included": ["Трансфер Пятигорск — урочище Джилы-Су — Пятигорск", "Проживание в базовом и штурмовом лагерях", "Питание на маршруте", "Работа гидов", "Групповое снаряжение"],
+      "upgrades": [ { "key": "camp", "title": "Проживание в лагере", "unit": "person_night", "options": [ { "label": "Палатки", "price": 0 }, { "label": "Утеплённые бочки", "price": 1800 } ] } ],
+      "services": null
+    },
+    {
+      "id": 13, "title": "Трекинг по Дагестану", "region": "dagestan", "region_label": "Дагестан", "days": 6, "base_price": 59000,
+      "summary": "Каньоны, аулы, крепости",
+      "included": ["Трансферы по программе", "Гостевые дома", "Завтраки и ужины", "Работа гида"],
+      "upgrades": [ { "key": "hotel", "title": "Размещение", "unit": "person_night", "options": [ { "label": "Гостевые дома", "price": 0 }, { "label": "Отели 4*", "price": 3500 } ] } ],
+      "services": null
+    },
+    {
+      "id": 14, "title": "Камчатка: вулканы и океан", "region": "kamchatka", "region_label": "Камчатка", "days": 11, "base_price": 165000,
+      "summary": "Авачинский, Мутновский, Халактырский пляж",
+      "included": ["Трансферы и вездеходы по программе", "Проживание на базе", "Питание", "Работа гидов"],
+      "upgrades": [],
+      "services": null
+    }
+  ],
+  "services": [
+    { "id": 1, "title": "Трансфер из аэропорта Минеральные Воды в Пятигорск", "category": "Трансферы", "price": 3500, "unit": "car", "region": "elbrus", "global": 0, "hubs": ["mrv"] },
+    { "id": 2, "title": "Трансфер из Пятигорска в аэропорт Минеральные Воды", "category": "Трансферы", "price": 3500, "unit": "car", "region": "elbrus", "global": 0, "hubs": ["mrv"] },
+    { "id": 3, "title": "Гостиница в Пятигорске до начала тура", "category": "Проживание", "price": 5500, "unit": "room_night", "default_qty": 1, "note": "двухместный номер", "region": "elbrus", "global": 0, "hubs": ["mrv"] },
+    { "id": 4, "title": "Экскурсия по Пятигорску и Кисловодску", "category": "Экскурсии", "price": 3000, "unit": "person", "note": "с гидом, 6 часов", "region": "elbrus", "global": 0, "hubs": [] },
+    { "id": 5, "title": "Подъём на ратраке до 5 000 м", "category": "Дополнительно", "price": 7000, "unit": "person", "region": "elbrus", "global": 0, "needs_ascent": 1, "hubs": [] },
+    { "id": 6, "title": "Личный гид на восхождении", "category": "Дополнительно", "price": 35000, "unit": "group", "region": "elbrus", "global": 0, "needs_ascent": 1, "hubs": [] },
+    { "id": 7, "title": "Аренда комплекта высотного снаряжения", "category": "Аренда снаряжения", "price": 1200, "unit": "person_day", "default_qty": 7, "note": "ботинки, кошки, пуховка, ледоруб", "region": "elbrus", "global": 0, "needs_ascent": 1, "hubs": [] },
+    { "id": 8, "title": "Аренда пуховки", "category": "Аренда снаряжения", "price": 400, "unit": "person_day", "default_qty": 5, "region": "elbrus", "global": 0, "hubs": [] },
+    { "id": 9, "title": "Фотограф в группе", "category": "Дополнительно", "price": 25000, "unit": "group", "region": "", "global": 1, "hubs": [] },
+    { "id": 10, "title": "Страховка для горных видов спорта", "category": "Дополнительно", "price": 1500, "unit": "person", "region": "", "global": 1, "hubs": [] },
+    { "id": 11, "title": "Трансфер из аэропорта Махачкалы", "category": "Трансферы", "price": 2500, "unit": "car", "region": "dagestan", "global": 0, "hubs": ["mkh"] },
+    { "id": 15, "title": "Трансфер в аэропорт Махачкалы", "category": "Трансферы", "price": 2500, "unit": "car", "region": "dagestan", "global": 0, "hubs": ["mkh"] },
+    { "id": 12, "title": "Вертолётная экскурсия в Долину гейзеров", "category": "Экскурсии", "price": 62000, "unit": "person", "region": "kamchatka", "global": 0, "hubs": [] },
+    { "id": 13, "title": "Трансфер из аэропорта Петропавловск-Камчатский", "category": "Трансферы", "price": 4000, "unit": "car", "region": "kamchatka", "global": 0, "hubs": ["pkc"] },
+    { "id": 16, "title": "Трансфер в аэропорт Петропавловск-Камчатский", "category": "Трансферы", "price": 4000, "unit": "car", "region": "kamchatka", "global": 0, "hubs": ["pkc"] },
+    { "id": 14, "title": "Экскурсия в Сулакский каньон", "category": "Экскурсии", "price": 4500, "unit": "person", "note": "полный день", "region": "dagestan", "global": 0, "hubs": [] }
+  ]
+}
+</script>
+<script>window.tropaConsent = { version: '1' };</script>
+<script src="../wp-content/plugins/tropa-core/assets/consent.js"></script>
+<script src="../wp-content/themes/tropa/assets/js/main.js"></script>
+<script src="../wp-content/plugins/tropa-booking/assets/wizard.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>
